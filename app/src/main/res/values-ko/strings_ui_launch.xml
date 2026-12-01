@@ -22,8 +22,30 @@
     <string name="ui_launch_onboarding_text_3">표지판, 메뉴, 라벨을 화면에서 바로 번역합니다.</string>
     <string name="ui_launch_premium_title">Pro처럼 시작하세요</string>
     <string name="ui_launch_premium_subtitle">모든 기능을 잠금 해제하고 제한 없이 번역하세요.</string>
-    <string name="ui_launch_premium_price_line">3일 무료, 이후 %1$s / 주</string>
     <string name="ui_launch_premium_cta">무료 체험 시작</string>
+    <string name="ui_launch_premium_cta_subscribe">계속</string>
+    <string name="ui_launch_premium_plan_weekly">주간</string>
+    <string name="ui_launch_premium_plan_monthly">월간</string>
+    <string name="ui_launch_premium_tag_save">%1$d%% 절약</string>
+    <string name="ui_launch_premium_tag_off">%1$d%% 할인</string>
+    <string name="ui_launch_premium_unit_week">주</string>
+    <string name="ui_launch_premium_unit_month">월</string>
+    <string name="ui_launch_premium_unit_year">년</string>
+    <string name="ui_launch_premium_line_trial">%1$s 무료, 이후 %2$s</string>
+    <string name="ui_launch_premium_line_intro">%2$s 동안 %1$s, 이후 %3$s</string>
+    <string name="ui_launch_premium_renew_terms">구독은 취소할 때까지 자동 갱신됩니다. Google Play에서 언제든지 취소하세요.</string>
+    <plurals name="ui_launch_premium_days">
+        <item quantity="other">%d일</item>
+    </plurals>
+    <plurals name="ui_launch_premium_weeks">
+        <item quantity="other">%d주</item>
+    </plurals>
+    <plurals name="ui_launch_premium_months">
+        <item quantity="other">%d개월</item>
+    </plurals>
+    <plurals name="ui_launch_premium_years">
+        <item quantity="other">%d년</item>
+    </plurals>
     <string name="ui_launch_exit_rate_title">사용해 보니 어떠셨나요?</string>
     <string name="ui_launch_exit_rate_hint">평가는 앱 개선에 도움이 됩니다</string>
     <string name="ui_launch_exit_rated_title">평가해 주셔서 감사합니다!</string>

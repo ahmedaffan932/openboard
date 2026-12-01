@@ -22,8 +22,42 @@
     <string name="ui_launch_onboarding_text_3">Вывески, меню и этикетки переводятся прямо на экране.</string>
     <string name="ui_launch_premium_title">Начните как профи</string>
     <string name="ui_launch_premium_subtitle">Откройте все функции и переводите без ограничений.</string>
-    <string name="ui_launch_premium_price_line">3 дня бесплатно, затем %1$s / неделя</string>
     <string name="ui_launch_premium_cta">Начать бесплатный период</string>
+    <string name="ui_launch_premium_cta_subscribe">Продолжить</string>
+    <string name="ui_launch_premium_plan_weekly">На неделю</string>
+    <string name="ui_launch_premium_plan_monthly">На месяц</string>
+    <string name="ui_launch_premium_tag_save">Экономия %1$d%%</string>
+    <string name="ui_launch_premium_tag_off">Скидка %1$d%%</string>
+    <string name="ui_launch_premium_unit_week">неделя</string>
+    <string name="ui_launch_premium_unit_month">месяц</string>
+    <string name="ui_launch_premium_unit_year">год</string>
+    <string name="ui_launch_premium_line_trial">%1$s бесплатно, затем %2$s</string>
+    <string name="ui_launch_premium_line_intro">%1$s на %2$s, затем %3$s</string>
+    <string name="ui_launch_premium_renew_terms">Подписка продлевается автоматически, пока вы её не отмените. Отменить можно в любое время в Google Play.</string>
+    <plurals name="ui_launch_premium_days">
+        <item quantity="one">%d день</item>
+        <item quantity="few">%d дня</item>
+        <item quantity="many">%d дней</item>
+        <item quantity="other">%d дня</item>
+    </plurals>
+    <plurals name="ui_launch_premium_weeks">
+        <item quantity="one">%d неделю</item>
+        <item quantity="few">%d недели</item>
+        <item quantity="many">%d недель</item>
+        <item quantity="other">%d недели</item>
+    </plurals>
+    <plurals name="ui_launch_premium_months">
+        <item quantity="one">%d месяц</item>
+        <item quantity="few">%d месяца</item>
+        <item quantity="many">%d месяцев</item>
+        <item quantity="other">%d месяца</item>
+    </plurals>
+    <plurals name="ui_launch_premium_years">
+        <item quantity="one">%d год</item>
+        <item quantity="few">%d года</item>
+        <item quantity="many">%d лет</item>
+        <item quantity="other">%d года</item>
+    </plurals>
     <string name="ui_launch_exit_rate_title">Как вам приложение?</string>
     <string name="ui_launch_exit_rate_hint">Ваша оценка помогает нам стать лучше</string>
     <string name="ui_launch_exit_rated_title">Спасибо за оценку!</string>

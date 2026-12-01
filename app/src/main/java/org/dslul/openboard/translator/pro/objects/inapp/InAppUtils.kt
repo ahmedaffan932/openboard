@@ -13,6 +13,7 @@ import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.google.common.collect.ImmutableList
+import org.dslul.openboard.inputmethod.latin.BuildConfig
 import org.dslul.openboard.inputmethod.latin.R
 import org.dslul.openboard.translator.pro.classes.AppAnalytics
 import org.dslul.openboard.translator.pro.classes.Misc
@@ -134,6 +135,16 @@ object InAppUtils {
                 mProductDetailsList.clear()
                 for (item in productDetailsList) {
                     mProductDetailsList.add(item)
+                    if (BuildConfig.DEBUG) item.subscriptionOfferDetails?.forEach { offer ->
+                        val phases = offer.pricingPhases.pricingPhaseList.joinToString(" | ") {
+                            "${it.formattedPrice} (${it.priceAmountMicros} ${it.priceCurrencyCode})" +
+                                " per ${it.billingPeriod} x${it.billingCycleCount} mode ${it.recurrenceMode}"
+                        }
+                        Log.d(
+                            Misc.logKey,
+                            "plan ${item.productId}/${offer.basePlanId} offer ${offer.offerId}: $phases"
+                        )
+                    }
                 }
 
                 val weeklyPrice = formattedPriceFor(Misc.weeklyKey)
@@ -158,29 +169,44 @@ object InAppUtils {
         }
     }
 
-    private fun formattedPriceFor(productId: String): String {
-        return mProductDetailsList
-            .firstOrNull { it.productId == productId }
-            ?.subscriptionOfferDetails
-            ?.firstOrNull()
-            ?.pricingPhases
-            ?.pricingPhaseList
-            ?.lastOrNull { it.priceAmountMicros > 0 }
-            ?.formattedPrice
-            .orEmpty()
-    }
+    private fun formattedPriceFor(productId: String): String =
+        planPhases(productId)?.let { PlanPricing.base(it) }?.formattedPrice.orEmpty()
 
     /**
-     * Returns the offer token to use at checkout for [productDetails], preferring an offer that
-     * includes a free trial (a pricing phase priced at 0) so the advertised free trial is actually
-     * applied. Falls back to the first available offer.
+     * The pricing phases of the offer [productId] is bought with at checkout ([bestOffer]), or null
+     * when Play didn't return that plan (not set up in Play Console, offline, Play unavailable).
+     * The paywall shows these, so what it shows is what the purchase sheet charges.
      */
-    fun bestOfferToken(productDetails: ProductDetails): String? {
-        val offers = productDetails.subscriptionOfferDetails ?: return null
-        val freeTrialOffer = offers.firstOrNull { offer ->
-            offer.pricingPhases.pricingPhaseList.any { it.priceAmountMicros == 0L }
-        }
-        return (freeTrialOffer ?: offers.firstOrNull())?.offerToken
+    fun planPhases(productId: String): List<PlanPricing.Phase>? {
+        val productDetails = mProductDetailsList.firstOrNull { it.productId == productId } ?: return null
+        return bestOffer(productDetails)?.let(::phasesOf)?.takeIf { PlanPricing.base(it) != null }
     }
+
+    private fun phasesOf(offer: ProductDetails.SubscriptionOfferDetails): List<PlanPricing.Phase> =
+        offer.pricingPhases.pricingPhaseList.map {
+            PlanPricing.Phase(
+                priceMicros = it.priceAmountMicros,
+                currency = it.priceCurrencyCode,
+                billingPeriod = it.billingPeriod,
+                cycles = it.billingCycleCount,
+                formattedPrice = it.formattedPrice,
+            )
+        }
+
+    /**
+     * The offer to buy [productDetails] with: one with a free trial (a phase priced at 0) so the
+     * advertised trial is applied, else one with a discounted intro price, else the first offer.
+     * Play only returns offers this user is still eligible for.
+     */
+    fun bestOffer(productDetails: ProductDetails): ProductDetails.SubscriptionOfferDetails? {
+        val offers = productDetails.subscriptionOfferDetails ?: return null
+        return offers.firstOrNull { offer ->
+            offer.pricingPhases.pricingPhaseList.any { it.priceAmountMicros == 0L }
+        } ?: offers.firstOrNull { PlanPricing.intro(phasesOf(it)) != null }
+        ?: offers.firstOrNull()
+    }
+
+    /** The offer token to use at checkout for [productDetails] (see [bestOffer]). */
+    fun bestOfferToken(productDetails: ProductDetails): String? = bestOffer(productDetails)?.offerToken
 
 }

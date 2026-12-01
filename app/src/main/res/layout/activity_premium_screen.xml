@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Premium. Figma TranslatorProZyro "Premium" (4:469): close button, crown tile, title, the
      BASIC / PRO comparison card, price line, Start free trial, fine print and legal links.
-     The old plan cards (clWeekly / clMonthly) and the purchase overlay (clPB) stay, hidden. -->
+     Weekly / Monthly plan cards with discount tags show when Play has both plans.
+     The purchase overlay (clPB) stays, hidden. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -559,49 +560,10 @@
                             app:tint="@color/home_success" />
                     </LinearLayout>
                 </LinearLayout>
-
-                <!-- Old plan picker: kept for PremiumScreenActivity, never shown. -->
-                <LinearLayout
-                    android:id="@+id/llPurchaseItems"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:visibility="gone">
-
-                    <FrameLayout
-                        android:id="@+id/clWeekly"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1" />
-
-                    <LinearLayout
-                        android:id="@+id/clMonthly"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tvMonthly"
-                            style="@style/HomeText.Label"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:text="@string/monthly" />
-
-                        <TextView
-                            android:id="@+id/tvMonthlyPrice"
-                            style="@style/HomeText.Label"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:text="@string/subscription_price_placeholder" />
-                    </LinearLayout>
-                </LinearLayout>
             </LinearLayout>
         </ScrollView>
 
-        <!-- Price, CTA, fine print, legal links: pinned under the scrolling content. -->
+        <!-- Plans, price, CTA, fine print, legal links: pinned under the scrolling content. -->
         <LinearLayout
             android:id="@+id/constraintLayout3"
             android:layout_width="match_parent"
@@ -613,6 +575,53 @@
             android:paddingHorizontal="16dp"
             android:paddingTop="4dp"
             android:paddingBottom="10dp">
+
+            <!-- Plan picker, shown when Play has both a weekly and a monthly plan. Each card can
+                 carry a discount tag worked out from Play's prices (PlanPricing). -->
+            <LinearLayout
+                android:id="@+id/llPlans"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:orientation="horizontal"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <include
+                    android:id="@+id/planWeekly"
+                    layout="@layout/item_premium_plan"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1" />
+
+                <include
+                    android:id="@+id/planMonthly"
+                    layout="@layout/item_premium_plan"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1" />
+            </LinearLayout>
+
+            <!-- Discount tag when there's only one plan (no picker) and it has an intro price. -->
+            <TextView
+                android:id="@+id/tvPriceTag"
+                style="@style/HomeText.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="20dp"
+                android:layout_marginBottom="6dp"
+                android:background="@drawable/bg_ui_badge_pro"
+                android:gravity="center"
+                android:paddingHorizontal="10dp"
+                android:singleLine="true"
+                android:textAllCaps="true"
+                android:textColor="@color/home_on_accent"
+                android:visibility="gone"
+                tools:text="50% off"
+                tools:visibility="visible" />
 
             <TextView
                 android:id="@+id/tvWeeklyPrice"

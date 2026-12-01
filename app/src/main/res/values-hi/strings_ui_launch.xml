@@ -22,8 +22,34 @@
     <string name="ui_launch_onboarding_text_3">साइन, मेन्यू और लेबल, सीधे आपकी स्क्रीन पर अनुवादित।</string>
     <string name="ui_launch_premium_title">Pro की तरह शुरुआत करें</string>
     <string name="ui_launch_premium_subtitle">हर सुविधा अनलॉक करें और बिना सीमा के अनुवाद करें।</string>
-    <string name="ui_launch_premium_price_line">3 दिन मुफ़्त, फिर %1$s / सप्ताह</string>
     <string name="ui_launch_premium_cta">मुफ़्त ट्रायल शुरू करें</string>
+    <string name="ui_launch_premium_cta_subscribe">जारी रखें</string>
+    <string name="ui_launch_premium_plan_weekly">साप्ताहिक</string>
+    <string name="ui_launch_premium_plan_monthly">मासिक</string>
+    <string name="ui_launch_premium_tag_save">%1$d%% बचाएँ</string>
+    <string name="ui_launch_premium_tag_off">%1$d%% छूट</string>
+    <string name="ui_launch_premium_unit_week">सप्ताह</string>
+    <string name="ui_launch_premium_unit_month">महीना</string>
+    <string name="ui_launch_premium_unit_year">साल</string>
+    <string name="ui_launch_premium_line_trial">%1$s मुफ़्त, फिर %2$s</string>
+    <string name="ui_launch_premium_line_intro">%2$s के लिए %1$s, फिर %3$s</string>
+    <string name="ui_launch_premium_renew_terms">रद्द करने तक सदस्यता अपने आप नवीनीकृत होती है। Google Play में कभी भी रद्द करें।</string>
+    <plurals name="ui_launch_premium_days">
+        <item quantity="one">%d दिन</item>
+        <item quantity="other">%d दिन</item>
+    </plurals>
+    <plurals name="ui_launch_premium_weeks">
+        <item quantity="one">%d सप्ताह</item>
+        <item quantity="other">%d सप्ताह</item>
+    </plurals>
+    <plurals name="ui_launch_premium_months">
+        <item quantity="one">%d महीना</item>
+        <item quantity="other">%d महीने</item>
+    </plurals>
+    <plurals name="ui_launch_premium_years">
+        <item quantity="one">%d साल</item>
+        <item quantity="other">%d साल</item>
+    </plurals>
     <string name="ui_launch_exit_rate_title">आपका अनुभव कैसा रहा?</string>
     <string name="ui_launch_exit_rate_hint">आपकी रेटिंग हमें बेहतर बनने में मदद करती है</string>
     <string name="ui_launch_exit_rated_title">रेटिंग देने के लिए धन्यवाद!</string>
