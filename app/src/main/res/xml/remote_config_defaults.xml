@@ -53,7 +53,7 @@
 
     <entry>
         <key>splash_interstitial_enabled</key>
-        <value>true</value>
+        <value>false</value>
     </entry>
     <entry>
         <key>splash_interstitial_network</key>
@@ -61,7 +61,7 @@
     </entry>
     <entry>
         <key>splash_interstitial_ad_ids</key>
-        <value></value>
+        <value>ca-app-pub-6065249128764297/4268553964,ca-app-pub-6065249128764297/3572043253,ca-app-pub-6065249128764297/3975754974</value>
     </entry>
     <entry>
         <key>splash_interstitial_floor</key>

@@ -59,7 +59,8 @@ object Ads {
     var dashboardNative: String = "am_small_hctr_native_btn_up"
     // No-media small native on the word game screen (replaces the old bottom banner).
     var gameNative: String = "am_small_hctr_native_btn_up"
-    var splashInt: String = "am"
+    // Off by default: the splash shows the App Open ad unless Remote Config turns this on.
+    var splashInt: String = "off"
     var translateInt: String = "am"
 
     var isShowingInt = false
@@ -72,6 +73,13 @@ object Ads {
         val currentValue: () -> String,
         val applyValue: (String) -> Unit
     )
+
+    /**
+     * The splash shows one full-screen ad, never both. Remote Config picks it with the
+     * `splash_screen` flags: the interstitial when `interstitial.is_enabled` is on (it wins if
+     * `app_open.is_enabled` is on too), otherwise the App Open ad. With both off, no splash ad.
+     */
+    fun splashUsesInterstitial(): Boolean = splashInt.contains("am")
 
     fun floorFor(placementKey: String): Double = remoteFloors[placementKey] ?: 0.0
 

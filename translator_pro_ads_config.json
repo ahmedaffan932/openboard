@@ -27,7 +27,9 @@
       "always_show": false,
       "is_enabled": false,
       "ad_unit_ids": [
-        ""
+        "ca-app-pub-6065249128764297/4268553964",
+        "ca-app-pub-6065249128764297/3572043253",
+        "ca-app-pub-6065249128764297/3975754974"
       ]
     },
     "timeout": 8000,

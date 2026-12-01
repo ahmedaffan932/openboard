@@ -178,22 +178,23 @@ object AdIds {
         }
     )
 
-    // Interstitial Ads - Splash
+    // Interstitial Ads - Splash (Inter_Splash1..3, tried in order). Shown instead of the splash
+    // App Open ad when Remote Config turns it on; see Ads.splashUsesInterstitial.
     var interstitialAdIdAdMobSplash: Array<String> = arrayOf(
         if (BuildConfig.DEBUG) {
             TEST_INTERSTITIAL_ID
         } else {
-            ""
+            "ca-app-pub-6065249128764297/4268553964"
         },
         if (BuildConfig.DEBUG) {
             TEST_INTERSTITIAL_ID
         } else {
-            ""
+            "ca-app-pub-6065249128764297/3572043253"
         },
         if (BuildConfig.DEBUG) {
             TEST_INTERSTITIAL_ID
         } else {
-            ""
+            "ca-app-pub-6065249128764297/3975754974"
         }
     )
 

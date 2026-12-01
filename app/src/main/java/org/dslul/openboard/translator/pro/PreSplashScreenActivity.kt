@@ -48,11 +48,14 @@ import org.dslul.openboard.translator.pro.notifications.PinnedNoti
 class PreSplashScreenActivity : AppCompatActivity() {
     lateinit var binding: ActivityPreSplashScreenBinding
     private lateinit var consentInformation: ConsentInformation
-    private var isShowingAppOpen = false
     private var isRemoteConfigFetched = false
     private var isNextActivityStarted = false
     private var isAdRequestSent = false
-    private var isAppOpenLoaded = false
+
+    // The one full-screen splash ad: App Open or interstitial, picked once Remote Config is in.
+    private var useSplashInterstitial = false
+    private var isSplashAdLoaded = false
+    private var isSplashAdShowRequested = false
     private var loadingAnimator: ObjectAnimator? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -118,19 +121,6 @@ class PreSplashScreenActivity : AppCompatActivity() {
 
                         MobileAds.initialize(this) {}
 
-                        AppOpenAdManager.loadAd(
-                            this@PreSplashScreenActivity,
-                            AdIds.appOpenAdIdSplash,
-                            object : LoadAdCallBack {
-                                override fun onLoaded() {
-                                    isAppOpenLoaded = true
-                                }
-
-                                override fun onFailed() {
-                                }
-                            }
-                        )
-
                         Thread { // Initialize the Google Mobile Ads SDK on a background thread.
                             MobileAds.initialize(
                                 this
@@ -161,12 +151,8 @@ class PreSplashScreenActivity : AppCompatActivity() {
                                 if (isRemoteConfigFetched) {
                                     if (!isAdRequestSent) {
                                         isAdRequestSent = true
-                                        if (Ads.isIntPreLoad) {
-                                            AdmobInterstitialAd.loadInterAdmob(
-                                                this@PreSplashScreenActivity,
-                                                AdIds.interstitialAdIdAdMobSplash
-                                            )
-                                        }
+                                        // Waits for Remote Config: it decides which ad to load.
+                                        loadSplashAd()
 
                                         if (Ads.isNativeAdPreload) {
                                             AdmobNativeAds.loadAdmobNative(
@@ -288,49 +274,70 @@ class PreSplashScreenActivity : AppCompatActivity() {
         Firebase.analytics.logEvent("remote_config_fetch", params)
     }
 
+    /**
+     * Loads the one full-screen splash ad. Remote Config picks it ([Ads.splashUsesInterstitial]);
+     * the other format is not requested at all.
+     */
+    private fun loadSplashAd() {
+        useSplashInterstitial = Ads.splashUsesInterstitial()
+        Log.d(Misc.logKey, "Splash ad: ${if (useSplashInterstitial) "interstitial" else "app open"}")
+
+        val callBack = object : LoadAdCallBack {
+            override fun onLoaded() {
+                isSplashAdLoaded = true
+            }
+
+            override fun onFailed() {
+            }
+        }
+
+        if (useSplashInterstitial) {
+            AdmobInterstitialAd.loadInterAdmob(this, AdIds.interstitialAdIdAdMobSplash, callBack)
+        } else if (Ads.isSplashAppOpenAdEnabled) {
+            AppOpenAdManager.loadAd(this, AdIds.appOpenAdIdSplash, callBack)
+        }
+    }
+
+    /** Waits up to the splash "time" for the ad to load, shows it, then opens the next screen. */
     fun startNextActivity() {
         object : CountDownTimer(Ads.splashAppOpenWaitMs, 100) {
             override fun onTick(p0: Long) {
-                if (isAppOpenLoaded) {
-                    if (!isShowingAppOpen) {
-                        AppOpenAdManager.showIfAvailable(
-                            this@PreSplashScreenActivity,
-                            Ads.isSplashAppOpenAdEnabled,
-                            AdIds.appOpenAdIdSplash,
-                            AdIds.appOpenAdIdResume,
-                            object : InterstitialCallBack {
-                                override fun onAdDisplayed() {
-                                    isShowingAppOpen = true
-                                }
-
-                                override fun onDismiss() {
-                                    openNextScreen()
-                                }
-                            }
-                        )
-                    }
-                }
+                if (isSplashAdLoaded) showSplashAd()
             }
 
             override fun onFinish() {
-                if (!isShowingAppOpen)
-                    AppOpenAdManager.showIfAvailable(
-                        this@PreSplashScreenActivity,
-                        Ads.isSplashAppOpenAdEnabled,
-                        AdIds.appOpenAdIdSplash,
-                        AdIds.appOpenAdIdResume,
-                        object : InterstitialCallBack {
-                            override fun onDismiss() {
-                                openNextScreen()
-                            }
-
-                            override fun onAdDisplayed() {
-                                isShowingAppOpen = true
-                            }
-                        }
-                    )
+                showSplashAd()
             }
         }.start()
+    }
+
+    private fun showSplashAd() {
+        // Once only: a second show() on the same ad fails and would open the next screen under it.
+        if (isSplashAdShowRequested) return
+        isSplashAdShowRequested = true
+
+        val callBack = object : InterstitialCallBack {
+            override fun onDismiss() {
+                openNextScreen()
+            }
+        }
+
+        if (useSplashInterstitial) {
+            if (AdmobInterstitialAd.isInterAdAvailableFor(AdIds.interstitialAdIdAdMobSplash)) {
+                // Nothing preloaded after it: the next splash is the next launch.
+                AdmobInterstitialAd.showInterstitial(this, callBack, nextPreloadAdIds = emptyArray())
+            } else {
+                openNextScreen()
+            }
+        } else {
+            AppOpenAdManager.showIfAvailable(
+                this,
+                Ads.isSplashAppOpenAdEnabled,
+                AdIds.appOpenAdIdSplash,
+                AdIds.appOpenAdIdResume,
+                callBack
+            )
+        }
     }
 
     private fun openNextScreen() {
