@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Document Translator (translator/pro/document). Translated from values/strings_documents.xml. -->
+<resources>
+    <string name="doc_home_title">Traducir documentos</string>
+    <plurals name="doc_home_subtitle">
+        <item quantity="one">Archivos PDF, hasta %d página</item>
+        <item quantity="many">Archivos PDF, hasta %d páginas</item>
+        <item quantity="other">Archivos PDF, hasta %d páginas</item>
+    </plurals>
+    <plurals name="doc_pages">
+        <item quantity="one">%d página</item>
+        <item quantity="many">%d páginas</item>
+        <item quantity="other">%d páginas</item>
+    </plurals>
+    <plurals name="doc_documents_a_day">
+        <item quantity="one">%d documento al día</item>
+        <item quantity="many">%d documentos al día</item>
+        <item quantity="other">%d documentos al día</item>
+    </plurals>
+    <plurals name="doc_pages_of">
+        <item quantity="one">%1$d de %2$d página</item>
+        <item quantity="many">%1$d de %2$d páginas</item>
+        <item quantity="other">%1$d de %2$d páginas</item>
+    </plurals>
+    <string name="doc_title">Traducir documentos</string>
+    <string name="doc_choose_title">Elige un PDF</string>
+    <string name="doc_choose_body">Traduce el texto de un archivo PDF a cualquier idioma.</string>
+    <string name="doc_choose_button">Elegir un PDF</string>
+    <string name="doc_free_plan">Plan gratis: %1$s, hasta %2$s cada uno</string>
+    <string name="doc_pro_plan">Documentos ilimitados, hasta %s cada uno</string>
+    <string name="doc_upgrade">Mejorar</string>
+    <string name="doc_change_file">Elegir otro PDF</string>
+    <string name="doc_counting_pages">Contando páginas…</string>
+    <plurals name="doc_info_free_first_pages">
+        <item quantity="one">El plan gratis traduce las primeras %1$d de %2$d página.</item>
+        <item quantity="many">El plan gratis traduce las primeras %1$d de %2$d páginas.</item>
+        <item quantity="other">El plan gratis traduce las primeras %1$d de %2$d páginas.</item>
+    </plurals>
+    <plurals name="doc_info_pro_first_pages">
+        <item quantity="one">Se traducirán las primeras %1$d de %2$d página.</item>
+        <item quantity="many">Se traducirán las primeras %1$d de %2$d páginas.</item>
+        <item quantity="other">Se traducirán las primeras %1$d de %2$d páginas.</item>
+    </plurals>
+    <string name="doc_info_daily_used">Ya tradujiste el documento gratis de hoy. Vuelve mañana o hazte Pro para traducir documentos sin límite.</string>
+    <string name="doc_same_languages">Elige dos idiomas distintos.</string>
+    <string name="doc_picker_missing">Ninguna app de este teléfono puede elegir un PDF.</string>
+    <string name="doc_reading_page">Leyendo la página %1$d de %2$d</string>
+    <string name="doc_translating_percent">Traduciendo… %d%%</string>
+    <string name="doc_progress_hint">Mantén esta pantalla abierta hasta que termine.</string>
+    <string name="doc_error_too_large_title">Este PDF es demasiado grande</string>
+    <string name="doc_error_too_large">Elige un PDF de menos de %d MB.</string>
+    <string name="doc_error_password_title">Este PDF tiene contraseña</string>
+    <string name="doc_error_password">Quita la contraseña en una app de PDF y vuelve a intentarlo.</string>
+    <string name="doc_error_unreadable_title">No se puede abrir este PDF</string>
+    <string name="doc_error_unreadable">Puede que el archivo esté dañado o que no sea un PDF.</string>
+    <string name="doc_error_no_text_title">No se encontró texto</string>
+    <string name="doc_error_no_text">No encontramos texto para traducir en este PDF.</string>
+    <string name="doc_error_offline_title">No tienes conexión</string>
+    <string name="doc_error_offline">Conéctate a internet y vuelve a intentarlo.</string>
+    <string name="doc_error_failed_title">La traducción falló</string>
+    <string name="doc_error_failed">Algo salió mal al traducir. Vuelve a intentarlo.</string>
+    <string name="doc_try_again">Reintentar</string>
+    <string name="doc_my_documents">Mis documentos</string>
+    <string name="doc_my_documents_empty">Tus documentos traducidos aparecerán aquí.</string>
+    <string name="doc_untitled">Documento sin título</string>
+    <string name="doc_delete">Eliminar</string>
+    <string name="doc_delete_title">¿Eliminar esta traducción?</string>
+    <string name="doc_delete_message">«%s» se quitará de Mis documentos.</string>
+    <string name="doc_daily_limit_title">Ya usaste el documento gratis de hoy</string>
+    <string name="doc_daily_limit_message">El plan gratis incluye %1$s. Hazte Pro para traducir documentos sin límite, hasta %2$s cada uno.</string>
+    <plurals name="doc_pages_limit_title">
+        <item quantity="one">Este PDF tiene %d página</item>
+        <item quantity="many">Este PDF tiene %d páginas</item>
+        <item quantity="other">Este PDF tiene %d páginas</item>
+    </plurals>
+    <string name="doc_pages_limit_message">El plan gratis traduce hasta %s de un documento.</string>
+    <plurals name="doc_translate_first_pages">
+        <item quantity="one">Traducir la primera %d página</item>
+        <item quantity="many">Traducir las primeras %d páginas</item>
+        <item quantity="other">Traducir las primeras %d páginas</item>
+    </plurals>
+    <plurals name="doc_upgrade_up_to">
+        <item quantity="one">Mejorar para traducir hasta %d página</item>
+        <item quantity="many">Mejorar para traducir hasta %d páginas</item>
+        <item quantity="other">Mejorar para traducir hasta %d páginas</item>
+    </plurals>
+    <string name="doc_stop_title">¿Dejar de traducir?</string>
+    <string name="doc_stop_message">Se perderá el avance de este documento.</string>
+    <string name="doc_keep_translating">Seguir traduciendo</string>
+    <string name="doc_stop">Detener</string>
+    <string name="doc_result_title">Traducción</string>
+    <plurals name="doc_result_pages">
+        <item quantity="one">%1$d de %2$d página traducidas</item>
+        <item quantity="many">%1$d de %2$d páginas traducidas</item>
+        <item quantity="other">%1$d de %2$d páginas traducidas</item>
+    </plurals>
+    <plurals name="doc_note_ocr">
+        <item quantity="one">%d página se leyó con reconocimiento de texto, así que algunas palabras pueden estar mal.</item>
+        <item quantity="many">%d páginas se leyeron con reconocimiento de texto, así que algunas palabras pueden estar mal.</item>
+        <item quantity="other">%d páginas se leyeron con reconocimiento de texto, así que algunas palabras pueden estar mal.</item>
+    </plurals>
+    <plurals name="doc_note_first_pages">
+        <item quantity="one">Solo se tradujo %d página.</item>
+        <item quantity="many">Solo se tradujeron las primeras %d páginas.</item>
+        <item quantity="other">Solo se tradujeron las primeras %d páginas.</item>
+    </plurals>
+    <string name="doc_show_original">Mostrar original</string>
+    <string name="doc_page_label">Página %d</string>
+    <string name="doc_copy_all">Copiar todo</string>
+    <string name="doc_share_text">Compartir texto</string>
+    <string name="doc_save_pdf">Guardar PDF</string>
+    <string name="doc_share_pdf">Compartir PDF</string>
+    <string name="doc_copied">Traducción copiada</string>
+    <string name="doc_pdf_saved">PDF guardado</string>
+    <string name="doc_export_failed">No se pudo crear el archivo. Vuelve a intentarlo.</string>
+    <string name="doc_not_found">Este documento ya no está disponible.</string>
+</resources>

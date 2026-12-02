@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Document Translator (translator/pro/document). Translated from values/strings_documents.xml. -->
+<resources>
+    <string name="doc_home_title">문서 번역</string>
+    <plurals name="doc_home_subtitle">
+        <item quantity="other">PDF 파일, 최대 %d페이지</item>
+    </plurals>
+    <plurals name="doc_pages">
+        <item quantity="other">%d페이지</item>
+    </plurals>
+    <plurals name="doc_documents_a_day">
+        <item quantity="other">하루 %d개 문서</item>
+    </plurals>
+    <plurals name="doc_pages_of">
+        <item quantity="other">%2$d페이지 중 %1$d페이지</item>
+    </plurals>
+    <string name="doc_title">문서 번역</string>
+    <string name="doc_choose_title">PDF 선택</string>
+    <string name="doc_choose_body">PDF 파일의 텍스트를 원하는 언어로 번역하세요.</string>
+    <string name="doc_choose_button">PDF 선택</string>
+    <string name="doc_free_plan">무료 플랜: %1$s, 문서당 최대 %2$s</string>
+    <string name="doc_pro_plan">문서 무제한, 문서당 최대 %s</string>
+    <string name="doc_upgrade">업그레이드</string>
+    <string name="doc_change_file">다른 PDF 선택</string>
+    <string name="doc_counting_pages">페이지 수 확인 중…</string>
+    <plurals name="doc_info_free_first_pages">
+        <item quantity="other">무료 플랜은 %2$d페이지 중 처음 %1$d페이지를 번역합니다.</item>
+    </plurals>
+    <plurals name="doc_info_pro_first_pages">
+        <item quantity="other">%2$d페이지 중 처음 %1$d페이지가 번역됩니다.</item>
+    </plurals>
+    <string name="doc_info_daily_used">오늘의 무료 문서를 이미 번역했습니다. 내일 다시 오거나 업그레이드하여 문서를 무제한으로 번역하세요.</string>
+    <string name="doc_same_languages">서로 다른 두 언어를 선택하세요.</string>
+    <string name="doc_picker_missing">이 휴대폰에는 PDF를 선택할 수 있는 앱이 없습니다.</string>
+    <string name="doc_reading_page">%2$d페이지 중 %1$d페이지 읽는 중</string>
+    <string name="doc_translating_percent">번역 중… %d%%</string>
+    <string name="doc_progress_hint">완료될 때까지 이 화면을 열어 두세요.</string>
+    <string name="doc_error_too_large_title">PDF가 너무 큽니다</string>
+    <string name="doc_error_too_large">%dMB보다 작은 PDF를 선택하세요.</string>
+    <string name="doc_error_password_title">비밀번호로 보호된 PDF입니다</string>
+    <string name="doc_error_password">PDF 앱에서 비밀번호를 제거한 후 다시 시도하세요.</string>
+    <string name="doc_error_unreadable_title">이 PDF를 열 수 없습니다</string>
+    <string name="doc_error_unreadable">파일이 손상되었거나 PDF가 아닐 수 있습니다.</string>
+    <string name="doc_error_no_text_title">텍스트를 찾을 수 없음</string>
+    <string name="doc_error_no_text">이 PDF에서 번역할 텍스트를 찾지 못했습니다.</string>
+    <string name="doc_error_offline_title">오프라인 상태입니다</string>
+    <string name="doc_error_offline">인터넷에 연결한 후 다시 시도하세요.</string>
+    <string name="doc_error_failed_title">번역 실패</string>
+    <string name="doc_error_failed">번역 중 문제가 발생했습니다. 다시 시도해 주세요.</string>
+    <string name="doc_try_again">다시 시도</string>
+    <string name="doc_my_documents">내 문서</string>
+    <string name="doc_my_documents_empty">번역한 문서가 여기에 표시됩니다.</string>
+    <string name="doc_untitled">제목 없는 문서</string>
+    <string name="doc_delete">삭제</string>
+    <string name="doc_delete_title">이 번역을 삭제할까요?</string>
+    <string name="doc_delete_message">‘%s’이(가) 내 문서에서 삭제됩니다.</string>
+    <string name="doc_daily_limit_title">오늘의 무료 문서를 사용했습니다</string>
+    <string name="doc_daily_limit_message">무료 플랜에는 %1$s가 포함됩니다. Pro로 업그레이드하면 문서당 최대 %2$s까지 무제한으로 번역할 수 있습니다.</string>
+    <plurals name="doc_pages_limit_title">
+        <item quantity="other">이 PDF는 %d페이지입니다</item>
+    </plurals>
+    <string name="doc_pages_limit_message">무료 플랜은 문서당 최대 %s까지 번역합니다.</string>
+    <plurals name="doc_translate_first_pages">
+        <item quantity="other">처음 %d페이지 번역</item>
+    </plurals>
+    <plurals name="doc_upgrade_up_to">
+        <item quantity="other">업그레이드하고 최대 %d페이지 번역</item>
+    </plurals>
+    <string name="doc_stop_title">번역을 중지할까요?</string>
+    <string name="doc_stop_message">이 문서의 진행 상황이 사라집니다.</string>
+    <string name="doc_keep_translating">계속 번역</string>
+    <string name="doc_stop">중지</string>
+    <string name="doc_result_title">번역</string>
+    <plurals name="doc_result_pages">
+        <item quantity="other">%2$d페이지 중 %1$d페이지 번역됨</item>
+    </plurals>
+    <plurals name="doc_note_ocr">
+        <item quantity="other">%d페이지는 텍스트 인식으로 읽었기 때문에 일부 단어가 틀릴 수 있습니다.</item>
+    </plurals>
+    <plurals name="doc_note_first_pages">
+        <item quantity="other">처음 %d페이지만 번역되었습니다.</item>
+    </plurals>
+    <string name="doc_show_original">원문 보기</string>
+    <string name="doc_page_label">%d페이지</string>
+    <string name="doc_copy_all">모두 복사</string>
+    <string name="doc_share_text">텍스트 공유</string>
+    <string name="doc_save_pdf">PDF 저장</string>
+    <string name="doc_share_pdf">PDF 공유</string>
+    <string name="doc_copied">번역이 복사되었습니다</string>
+    <string name="doc_pdf_saved">PDF가 저장되었습니다</string>
+    <string name="doc_export_failed">파일을 만들 수 없습니다. 다시 시도해 주세요.</string>
+    <string name="doc_not_found">이 문서는 더 이상 사용할 수 없습니다.</string>
+</resources>

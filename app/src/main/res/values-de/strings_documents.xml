@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Document Translator (translator/pro/document). Translated from values/strings_documents.xml. -->
+<resources>
+    <string name="doc_home_title">Dokumente übersetzen</string>
+    <plurals name="doc_home_subtitle">
+        <item quantity="one">PDF-Dateien, bis zu %d Seite</item>
+        <item quantity="other">PDF-Dateien, bis zu %d Seiten</item>
+    </plurals>
+    <plurals name="doc_pages">
+        <item quantity="one">%d Seite</item>
+        <item quantity="other">%d Seiten</item>
+    </plurals>
+    <plurals name="doc_documents_a_day">
+        <item quantity="one">%d Dokument pro Tag</item>
+        <item quantity="other">%d Dokumente pro Tag</item>
+    </plurals>
+    <plurals name="doc_pages_of">
+        <item quantity="one">%1$d von %2$d Seite</item>
+        <item quantity="other">%1$d von %2$d Seiten</item>
+    </plurals>
+    <string name="doc_title">Dokumente übersetzen</string>
+    <string name="doc_choose_title">PDF auswählen</string>
+    <string name="doc_choose_body">Übersetze den Text einer PDF-Datei in jede Sprache.</string>
+    <string name="doc_choose_button">PDF auswählen</string>
+    <string name="doc_free_plan">Gratis: %1$s, bis zu %2$s pro Dokument</string>
+    <string name="doc_pro_plan">Unbegrenzt viele Dokumente, bis zu %s pro Dokument</string>
+    <string name="doc_upgrade">Upgrade</string>
+    <string name="doc_change_file">Andere PDF auswählen</string>
+    <string name="doc_counting_pages">Seiten werden gezählt…</string>
+    <plurals name="doc_info_free_first_pages">
+        <item quantity="one">Gratis werden die ersten %1$d von %2$d Seite übersetzt.</item>
+        <item quantity="other">Gratis werden die ersten %1$d von %2$d Seiten übersetzt.</item>
+    </plurals>
+    <plurals name="doc_info_pro_first_pages">
+        <item quantity="one">Die ersten %1$d von %2$d Seite werden übersetzt.</item>
+        <item quantity="other">Die ersten %1$d von %2$d Seiten werden übersetzt.</item>
+    </plurals>
+    <string name="doc_info_daily_used">Du hast das heutige Gratis-Dokument schon übersetzt. Komm morgen wieder oder hol dir Pro für unbegrenzt viele Dokumente.</string>
+    <string name="doc_same_languages">Wähle zwei verschiedene Sprachen.</string>
+    <string name="doc_picker_missing">Auf diesem Handy gibt es keine App, mit der man eine PDF auswählen kann.</string>
+    <string name="doc_reading_page">Seite %1$d von %2$d wird gelesen</string>
+    <string name="doc_translating_percent">Wird übersetzt… %d%%</string>
+    <string name="doc_progress_hint">Lass diesen Bildschirm geöffnet, bis es fertig ist.</string>
+    <string name="doc_error_too_large_title">Diese PDF ist zu groß</string>
+    <string name="doc_error_too_large">Wähle eine PDF unter %d MB.</string>
+    <string name="doc_error_password_title">Diese PDF ist passwortgeschützt</string>
+    <string name="doc_error_password">Entferne das Passwort in einer PDF-App und versuche es dann erneut.</string>
+    <string name="doc_error_unreadable_title">Diese PDF kann nicht geöffnet werden</string>
+    <string name="doc_error_unreadable">Die Datei ist vielleicht beschädigt oder keine PDF.</string>
+    <string name="doc_error_no_text_title">Kein Text gefunden</string>
+    <string name="doc_error_no_text">In dieser PDF wurde kein Text zum Übersetzen gefunden.</string>
+    <string name="doc_error_offline_title">Du bist offline</string>
+    <string name="doc_error_offline">Verbinde dich mit dem Internet und versuche es erneut.</string>
+    <string name="doc_error_failed_title">Übersetzung fehlgeschlagen</string>
+    <string name="doc_error_failed">Beim Übersetzen ist etwas schiefgelaufen. Bitte versuche es erneut.</string>
+    <string name="doc_try_again">Erneut versuchen</string>
+    <string name="doc_my_documents">Meine Dokumente</string>
+    <string name="doc_my_documents_empty">Deine übersetzten Dokumente erscheinen hier.</string>
+    <string name="doc_untitled">Unbenanntes Dokument</string>
+    <string name="doc_delete">Löschen</string>
+    <string name="doc_delete_title">Diese Übersetzung löschen?</string>
+    <string name="doc_delete_message">„%s“ wird aus „Meine Dokumente“ entfernt.</string>
+    <string name="doc_daily_limit_title">Das heutige Gratis-Dokument ist verbraucht</string>
+    <string name="doc_daily_limit_message">Gratis sind %1$s enthalten. Mit Pro übersetzt du unbegrenzt viele Dokumente, bis zu %2$s pro Dokument.</string>
+    <plurals name="doc_pages_limit_title">
+        <item quantity="one">Diese PDF hat %d Seite</item>
+        <item quantity="other">Diese PDF hat %d Seiten</item>
+    </plurals>
+    <string name="doc_pages_limit_message">Gratis werden bis zu %s eines Dokuments übersetzt.</string>
+    <plurals name="doc_translate_first_pages">
+        <item quantity="one">Erste %d Seite übersetzen</item>
+        <item quantity="other">Erste %d Seiten übersetzen</item>
+    </plurals>
+    <plurals name="doc_upgrade_up_to">
+        <item quantity="one">Upgrade für bis zu %d Seite</item>
+        <item quantity="other">Upgrade für bis zu %d Seiten</item>
+    </plurals>
+    <string name="doc_stop_title">Übersetzen abbrechen?</string>
+    <string name="doc_stop_message">Der Fortschritt bei diesem Dokument geht verloren.</string>
+    <string name="doc_keep_translating">Weiter übersetzen</string>
+    <string name="doc_stop">Abbrechen</string>
+    <string name="doc_result_title">Übersetzung</string>
+    <plurals name="doc_result_pages">
+        <item quantity="one">%1$d von %2$d Seite übersetzt</item>
+        <item quantity="other">%1$d von %2$d Seiten übersetzt</item>
+    </plurals>
+    <plurals name="doc_note_ocr">
+        <item quantity="one">%d Seite wurde per Texterkennung gelesen, daher können einzelne Wörter falsch sein.</item>
+        <item quantity="other">%d Seiten wurden per Texterkennung gelesen, daher können einzelne Wörter falsch sein.</item>
+    </plurals>
+    <plurals name="doc_note_first_pages">
+        <item quantity="one">Nur %d Seite wurde übersetzt.</item>
+        <item quantity="other">Nur die ersten %d Seiten wurden übersetzt.</item>
+    </plurals>
+    <string name="doc_show_original">Original anzeigen</string>
+    <string name="doc_page_label">Seite %d</string>
+    <string name="doc_copy_all">Alles kopieren</string>
+    <string name="doc_share_text">Text teilen</string>
+    <string name="doc_save_pdf">PDF speichern</string>
+    <string name="doc_share_pdf">PDF teilen</string>
+    <string name="doc_copied">Übersetzung kopiert</string>
+    <string name="doc_pdf_saved">PDF gespeichert</string>
+    <string name="doc_export_failed">Die Datei konnte nicht erstellt werden. Bitte versuche es erneut.</string>
+    <string name="doc_not_found">Dieses Dokument ist nicht mehr verfügbar.</string>
+</resources>

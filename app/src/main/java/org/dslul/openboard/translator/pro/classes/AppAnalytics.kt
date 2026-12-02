@@ -46,6 +46,7 @@ object AppAnalytics {
     const val PREMIUM_SOURCE_FEATURE_LOCK = "feature_lock"
     const val PREMIUM_SOURCE_IN_APP = "in_app"
     const val PREMIUM_SOURCE_SETTINGS = "settings"
+    const val PREMIUM_SOURCE_DOCUMENT = "document"
 
     const val FEATURE_TEXT = "text"
     const val FEATURE_CAMERA = "camera"
@@ -100,6 +101,8 @@ object AppAnalytics {
         org.dslul.openboard.translator.pro.learn.LearnSettingsActivity::class.java to "learn_settings",
         org.dslul.openboard.translator.pro.learn.PhrasePracticeActivity::class.java to "phrase_practice",
         org.dslul.openboard.translator.pro.learn.PhraseCardsActivity::class.java to "phrase_cards",
+        org.dslul.openboard.translator.pro.document.DocumentActivity::class.java to "document",
+        org.dslul.openboard.translator.pro.document.DocumentResultActivity::class.java to "document_result",
         ExitActivity::class.java to "exit",
         UninstallSurveyActivity::class.java to "uninstall_survey",
     )
@@ -295,7 +298,7 @@ object AppAnalytics {
     }
 
     /** The app stores "detect language" as [Misc.defaultLanguage]; report it as `auto`. */
-    private fun languageCode(code: String?): String = when {
+    internal fun languageCode(code: String?): String = when {
         code.isNullOrBlank() || code == Misc.defaultLanguage -> "auto"
         else -> code.take(20)
     }
@@ -307,7 +310,8 @@ object AppAnalytics {
         else -> productId.take(40)
     }
 
-    private fun log(event: String, params: Bundle?) {
+    /** Internal so feature event files (document/DocAnalytics) share the same safety net. */
+    internal fun log(event: String, params: Bundle?) {
         try {
             Firebase.analytics.logEvent(event, params)
         } catch (e: Exception) {

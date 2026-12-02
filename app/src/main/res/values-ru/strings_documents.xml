@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Document Translator (translator/pro/document). Translated from values/strings_documents.xml. -->
+<resources>
+    <string name="doc_home_title">Перевод документов</string>
+    <plurals name="doc_home_subtitle">
+        <item quantity="one">PDF-файлы, до %d страницы</item>
+        <item quantity="few">PDF-файлы, до %d страниц</item>
+        <item quantity="many">PDF-файлы, до %d страниц</item>
+        <item quantity="other">PDF-файлы, до %d страницы</item>
+    </plurals>
+    <plurals name="doc_pages">
+        <item quantity="one">%d страница</item>
+        <item quantity="few">%d страницы</item>
+        <item quantity="many">%d страниц</item>
+        <item quantity="other">%d страницы</item>
+    </plurals>
+    <plurals name="doc_documents_a_day">
+        <item quantity="one">%d документ в день</item>
+        <item quantity="few">%d документа в день</item>
+        <item quantity="many">%d документов в день</item>
+        <item quantity="other">%d документа в день</item>
+    </plurals>
+    <plurals name="doc_pages_of">
+        <item quantity="one">%1$d из %2$d страницы</item>
+        <item quantity="few">%1$d из %2$d страниц</item>
+        <item quantity="many">%1$d из %2$d страниц</item>
+        <item quantity="other">%1$d из %2$d страницы</item>
+    </plurals>
+    <string name="doc_title">Перевод документов</string>
+    <string name="doc_choose_title">Выберите PDF</string>
+    <string name="doc_choose_body">Переведите текст PDF-файла на любой язык.</string>
+    <string name="doc_choose_button">Выбрать PDF</string>
+    <string name="doc_free_plan">Бесплатно: %1$s, до %2$s в каждом</string>
+    <string name="doc_pro_plan">Без ограничений на число документов, до %s в каждом</string>
+    <string name="doc_upgrade">Перейти на Pro</string>
+    <string name="doc_change_file">Выбрать другой PDF</string>
+    <string name="doc_counting_pages">Считаем страницы…</string>
+    <plurals name="doc_info_free_first_pages">
+        <item quantity="one">Бесплатно переводятся первые %1$d из %2$d страницы.</item>
+        <item quantity="few">Бесплатно переводятся первые %1$d из %2$d страниц.</item>
+        <item quantity="many">Бесплатно переводятся первые %1$d из %2$d страниц.</item>
+        <item quantity="other">Бесплатно переводятся первые %1$d из %2$d страницы.</item>
+    </plurals>
+    <plurals name="doc_info_pro_first_pages">
+        <item quantity="one">Будут переведены первые %1$d из %2$d страницы.</item>
+        <item quantity="few">Будут переведены первые %1$d из %2$d страниц.</item>
+        <item quantity="many">Будут переведены первые %1$d из %2$d страниц.</item>
+        <item quantity="other">Будут переведены первые %1$d из %2$d страницы.</item>
+    </plurals>
+    <string name="doc_info_daily_used">Вы уже перевели бесплатный документ сегодня. Возвращайтесь завтра или перейдите на Pro, чтобы переводить без ограничений.</string>
+    <string name="doc_same_languages">Выберите два разных языка.</string>
+    <string name="doc_picker_missing">На этом телефоне нет приложения для выбора PDF.</string>
+    <string name="doc_reading_page">Чтение страницы %1$d из %2$d</string>
+    <string name="doc_translating_percent">Перевод… %d%%</string>
+    <string name="doc_progress_hint">Не закрывайте этот экран до окончания.</string>
+    <string name="doc_error_too_large_title">Этот PDF слишком большой</string>
+    <string name="doc_error_too_large">Выберите PDF размером меньше %d МБ.</string>
+    <string name="doc_error_password_title">Этот PDF защищён паролем</string>
+    <string name="doc_error_password">Снимите пароль в приложении для PDF и попробуйте снова.</string>
+    <string name="doc_error_unreadable_title">Не удаётся открыть этот PDF</string>
+    <string name="doc_error_unreadable">Возможно, файл повреждён или это не PDF.</string>
+    <string name="doc_error_no_text_title">Текст не найден</string>
+    <string name="doc_error_no_text">В этом PDF не нашлось текста для перевода.</string>
+    <string name="doc_error_offline_title">Нет подключения к интернету</string>
+    <string name="doc_error_offline">Подключитесь к интернету и попробуйте снова.</string>
+    <string name="doc_error_failed_title">Не удалось перевести</string>
+    <string name="doc_error_failed">Во время перевода что-то пошло не так. Попробуйте снова.</string>
+    <string name="doc_try_again">Повторить</string>
+    <string name="doc_my_documents">Мои документы</string>
+    <string name="doc_my_documents_empty">Здесь появятся ваши переведённые документы.</string>
+    <string name="doc_untitled">Документ без названия</string>
+    <string name="doc_delete">Удалить</string>
+    <string name="doc_delete_title">Удалить этот перевод?</string>
+    <string name="doc_delete_message">«%s» будет удалён из раздела «Мои документы».</string>
+    <string name="doc_daily_limit_title">Бесплатный документ на сегодня использован</string>
+    <string name="doc_daily_limit_message">Бесплатно доступно: %1$s. Перейдите на Pro, чтобы переводить документы без ограничений, до %2$s в каждом.</string>
+    <plurals name="doc_pages_limit_title">
+        <item quantity="one">В этом PDF %d страница</item>
+        <item quantity="few">В этом PDF %d страницы</item>
+        <item quantity="many">В этом PDF %d страниц</item>
+        <item quantity="other">В этом PDF %d страницы</item>
+    </plurals>
+    <string name="doc_pages_limit_message">Бесплатно переводится до %s документа.</string>
+    <plurals name="doc_translate_first_pages">
+        <item quantity="one">Перевести первую %d страницу</item>
+        <item quantity="few">Перевести первые %d страницы</item>
+        <item quantity="many">Перевести первые %d страниц</item>
+        <item quantity="other">Перевести первые %d страницы</item>
+    </plurals>
+    <plurals name="doc_upgrade_up_to">
+        <item quantity="one">Pro: перевод до %d страницы</item>
+        <item quantity="few">Pro: перевод до %d страниц</item>
+        <item quantity="many">Pro: перевод до %d страниц</item>
+        <item quantity="other">Pro: перевод до %d страницы</item>
+    </plurals>
+    <string name="doc_stop_title">Остановить перевод?</string>
+    <string name="doc_stop_message">Прогресс по этому документу будет потерян.</string>
+    <string name="doc_keep_translating">Продолжить</string>
+    <string name="doc_stop">Остановить</string>
+    <string name="doc_result_title">Перевод</string>
+    <plurals name="doc_result_pages">
+        <item quantity="one">Переведено %1$d из %2$d страницы</item>
+        <item quantity="few">Переведено %1$d из %2$d страниц</item>
+        <item quantity="many">Переведено %1$d из %2$d страниц</item>
+        <item quantity="other">Переведено %1$d из %2$d страницы</item>
+    </plurals>
+    <plurals name="doc_note_ocr">
+        <item quantity="one">%d страница прочитана с помощью распознавания текста, поэтому в некоторых словах возможны ошибки.</item>
+        <item quantity="few">%d страницы прочитаны с помощью распознавания текста, поэтому в некоторых словах возможны ошибки.</item>
+        <item quantity="many">%d страниц прочитано с помощью распознавания текста, поэтому в некоторых словах возможны ошибки.</item>
+        <item quantity="other">%d страницы прочитаны с помощью распознавания текста, поэтому в некоторых словах возможны ошибки.</item>
+    </plurals>
+    <plurals name="doc_note_first_pages">
+        <item quantity="one">Переведена только первая %d страница.</item>
+        <item quantity="few">Переведены только первые %d страницы.</item>
+        <item quantity="many">Переведены только первые %d страниц.</item>
+        <item quantity="other">Переведены только первые %d страницы.</item>
+    </plurals>
+    <string name="doc_show_original">Показать оригинал</string>
+    <string name="doc_page_label">Страница %d</string>
+    <string name="doc_copy_all">Копировать всё</string>
+    <string name="doc_share_text">Поделиться текстом</string>
+    <string name="doc_save_pdf">Сохранить PDF</string>
+    <string name="doc_share_pdf">Поделиться PDF</string>
+    <string name="doc_copied">Перевод скопирован</string>
+    <string name="doc_pdf_saved">PDF сохранён</string>
+    <string name="doc_export_failed">Не удалось создать файл. Попробуйте снова.</string>
+    <string name="doc_not_found">Этот документ больше недоступен.</string>
+</resources>

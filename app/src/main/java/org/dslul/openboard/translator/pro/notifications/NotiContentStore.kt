@@ -22,7 +22,8 @@ object NotiContentStore {
      * supported locale.
      *
      * The camera, voice and text items read the Figma copy ("Lockscreen 1-3"); the text item keeps
-     * the design's document art and CTA without its PDF promise - the app has no PDF translation.
+     * the design's document art and CTA without its PDF promise (written before the Document
+     * Translator existed; a PDF item would now need its own copy and target).
      * Phrasebook, which the design has no frame for, keeps its own copy. Ids are stable, so the
      * persisted never-twice-in-a-row id always means the same item.
      */

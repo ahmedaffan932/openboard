@@ -79,3 +79,15 @@
 -dontwarn com.facebook.infer.annotation.**
 -dontwarn com.bytedance.sdk.openadsdk.core.model.NetExtParams$RenderType
 -dontwarn com.bytedance.sdk.openadsdk.core.settings.TTSdkSettings$FETCH_REQUEST_SOURCE
+
+# ---- PdfBox-Android (Document Translator, PdfTextReader) ----
+# No keep rules needed here: the library's own consumer rules keep the security handlers it creates
+# by reflection, and it reads glyph lists, CMaps and font metrics from assets by path, which R8
+# does not touch. Its optional JPEG 2000 codec (com.gemalto.jp2) is not in the app: PdfBox looks
+# the decoder up with Class.forName and reports a missing image reader without it (text extraction
+# never decodes images), so R8 only needs to be told those classes are missing on purpose.
+-dontwarn com.gemalto.jp2.**
+# BouncyCastle comes with PdfBox (only for certificate-encrypted PDFs). Its LDAP certificate-store,
+# CRL-download and DANE classes use javax.naming, which Android does not have; nothing here calls
+# them, so the missing references are expected.
+-dontwarn javax.naming.**

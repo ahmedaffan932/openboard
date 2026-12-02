@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A translated document (translator/pro/document/DocumentResultActivity). The list holds the
+     header card (item_document_header) and one card per paragraph (item_document_paragraph);
+     the export actions stay docked at the bottom. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/home_bg"
+    android:orientation="vertical"
+    tools:context="org.dslul.openboard.translator.pro.document.DocumentResultActivity">
+
+    <!-- Header: back + title. -->
+    <LinearLayout
+        android:id="@+id/llTopBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="8dp">
+
+        <ImageView
+            android:id="@+id/btnBack"
+            style="@style/Widget.Ui.IconButton"
+            android:contentDescription="@string/ui_tr_back"
+            android:outlineSpotShadowColor="@color/home_shadow"
+            app:srcCompat="@drawable/ic_ui_arrow_left"
+            app:tint="@color/home_text_primary"
+            tools:targetApi="p" />
+
+        <TextView
+            android:id="@+id/tvTitle"
+            style="@style/HomeText.Screen"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:singleLine="true"
+            android:text="@string/doc_result_title" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvParagraphs"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:paddingStart="16dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="8dp"
+            tools:listitem="@layout/item_document_paragraph" />
+
+        <ProgressBar
+            android:id="@+id/pbLoading"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center"
+            android:indeterminateTint="@color/home_accent" />
+    </FrameLayout>
+
+    <!-- Export actions. -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:paddingStart="16dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="12dp">
+
+        <LinearLayout
+            android:id="@+id/llActions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_ui_card"
+            android:baselineAligned="false"
+            android:elevation="6dp"
+            android:orientation="horizontal"
+            android:outlineAmbientShadowColor="@color/home_shadow"
+            android:outlineSpotShadowColor="@color/home_shadow"
+            android:padding="6dp"
+            tools:targetApi="p">
+
+            <LinearLayout
+                android:id="@+id/btnCopyAll"
+                style="@style/DocAction">
+
+                <ImageView
+                    style="@style/DocActionIcon"
+                    app:srcCompat="@drawable/ic_ui_copy" />
+
+                <TextView
+                    style="@style/DocActionLabel"
+                    android:text="@string/doc_copy_all" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnShareText"
+                style="@style/DocAction">
+
+                <ImageView
+                    style="@style/DocActionIcon"
+                    app:srcCompat="@drawable/ic_ui_share" />
+
+                <TextView
+                    style="@style/DocActionLabel"
+                    android:text="@string/doc_share_text" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnSavePdf"
+                style="@style/DocAction">
+
+                <ImageView
+                    style="@style/DocActionIcon"
+                    app:srcCompat="@drawable/ic_ui_download" />
+
+                <TextView
+                    style="@style/DocActionLabel"
+                    android:text="@string/doc_save_pdf" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnSharePdf"
+                style="@style/DocAction">
+
+                <ImageView
+                    style="@style/DocActionIcon"
+                    app:srcCompat="@drawable/ic_ui_send" />
+
+                <TextView
+                    style="@style/DocActionLabel"
+                    android:text="@string/doc_share_pdf" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

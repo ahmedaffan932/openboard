@@ -122,6 +122,10 @@ dependencies {
     implementation "com.google.mlkit:text-recognition-japanese:16.0.1"
     implementation "com.google.mlkit:text-recognition-korean:16.0.1"
 
+    // Document Translator: the text layer of PDFs. Apache-2.0 PdfBox-Android, pure Java (no .so,
+    // so nothing to align for 16 KB pages). PdfTextReader initialises it on first use, not at app start.
+    implementation "com.tom-roush:pdfbox-android:2.0.27.0"
+
     // Firebase (BoM managed)
     implementation platform("com.google.firebase:firebase-bom:33.3.0")
     implementation "com.google.firebase:firebase-analytics-ktx"
@@ -179,4 +183,13 @@ dependencies {
 
     // Unit tests (plain JVM: notification slot parsing, rotation, pinned-card identity)
     testImplementation "junit:junit:4.13.2"
+
+    constraints {
+        // pdfbox-android's POM pulls BouncyCastle 1.72 (only used for certificate-encrypted PDFs),
+        // which has published advisories, two of them Critical; 1.86 has none. Same pins as the
+        // owner's Document Translator app.
+        implementation("org.bouncycastle:bcprov-jdk15to18:1.86") { because "pdfbox-android pulls 1.72 (CVEs)" }
+        implementation("org.bouncycastle:bcpkix-jdk15to18:1.86") { because "pdfbox-android pulls 1.72 (CVEs)" }
+        implementation("org.bouncycastle:bcutil-jdk15to18:1.86") { because "pdfbox-android pulls 1.72 (CVEs)" }
+    }
 }

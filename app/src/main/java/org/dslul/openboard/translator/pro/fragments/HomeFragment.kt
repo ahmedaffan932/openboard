@@ -42,6 +42,8 @@ import org.dslul.openboard.translator.pro.classes.Misc.isInputMethodSelected
 import org.dslul.openboard.translator.pro.classes.TranslateHistoryClass
 import org.dslul.openboard.translator.pro.classes.ads.AdIds
 import org.dslul.openboard.translator.pro.classes.ads.Ads
+import org.dslul.openboard.translator.pro.document.DocLimits
+import org.dslul.openboard.translator.pro.document.DocumentActivity
 import org.dslul.openboard.translator.pro.interfaces.InterfaceHistory
 import java.util.Locale
 import org.dslul.openboard.inputmethod.latin.settings.SettingsActivity as KeyboardSettingsActivity
@@ -186,6 +188,16 @@ class HomeFragment : Fragment() {
             Ads.runWithEverySixthClickInterstitial(requireActivity()) {
                 if (!isAdded) return@runWithEverySixthClickInterstitial
                 startActivity(Intent(requireContext(), WordGameActivity::class.java))
+            }
+        }
+
+        binding.tvDocumentsSubtitle.text = resources.getQuantityString(
+            R.plurals.doc_home_subtitle, DocLimits.PRO_MAX_PAGES, DocLimits.PRO_MAX_PAGES
+        )
+        binding.clDocuments.setOnClickListener {
+            Ads.runWithEverySixthClickInterstitial(requireActivity()) {
+                if (!isAdded) return@runWithEverySixthClickInterstitial
+                startActivity(Intent(requireContext(), DocumentActivity::class.java))
             }
         }
     }

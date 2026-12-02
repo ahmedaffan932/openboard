@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
     <external-path name="external_files" path="."/>
+    <!-- Document Translator exports shared from the app's private cache (DocExport.shareFile). -->
+    <cache-path name="documents" path="documents/"/>
 </paths>

@@ -486,6 +486,67 @@
                 </LinearLayout>
             </LinearLayout>
 
+            <!-- Translate documents (translator/pro/document). -->
+            <LinearLayout
+                android:id="@+id/clDocuments"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_home_tile"
+                android:clickable="true"
+                android:elevation="2dp"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:outlineSpotShadowColor="@color/home_shadow"
+                android:padding="14dp"
+                tools:targetApi="p">
+
+                <FrameLayout
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_ui_tile_teal">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        app:srcCompat="@drawable/ic_ui_file_text"
+                        app:tint="@color/home_teal" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/HomeText.CardLarge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/doc_home_title" />
+
+                    <TextView
+                        android:id="@+id/tvDocumentsSubtitle"
+                        style="@style/HomeText.Small"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        tools:text="PDF files, up to 50 pages" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginStart="8dp"
+                    android:importantForAccessibility="no"
+                    app:srcCompat="@drawable/ic_ui_chevron_right"
+                    app:tint="@color/home_text_muted" />
+            </LinearLayout>
+
             <!-- Learn a language (translator/pro/learn). -->
             <include
                 android:id="@+id/learnCard"
