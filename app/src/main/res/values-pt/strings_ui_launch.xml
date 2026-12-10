@@ -22,38 +22,8 @@
     <string name="ui_launch_onboarding_text_3">Placas, cardápios e rótulos traduzidos direto na sua tela.</string>
     <string name="ui_launch_premium_title">Comece como um Pro</string>
     <string name="ui_launch_premium_subtitle">Desbloqueie todos os recursos e traduza sem limites.</string>
+    <string name="ui_launch_premium_price_line">3 dias grátis, depois %1$s / semana</string>
     <string name="ui_launch_premium_cta">Iniciar teste grátis</string>
-    <string name="ui_launch_premium_cta_subscribe">Continuar</string>
-    <string name="ui_launch_premium_plan_weekly">Semanal</string>
-    <string name="ui_launch_premium_plan_monthly">Mensal</string>
-    <string name="ui_launch_premium_tag_save">Economize %1$d%%</string>
-    <string name="ui_launch_premium_tag_off">%1$d%% de desconto</string>
-    <string name="ui_launch_premium_unit_week">semana</string>
-    <string name="ui_launch_premium_unit_month">mês</string>
-    <string name="ui_launch_premium_unit_year">ano</string>
-    <string name="ui_launch_premium_line_trial">%1$s grátis, depois %2$s</string>
-    <string name="ui_launch_premium_line_intro">%1$s por %2$s, depois %3$s</string>
-    <string name="ui_launch_premium_renew_terms">A assinatura é renovada automaticamente até você cancelar. Cancele quando quiser no Google Play.</string>
-    <plurals name="ui_launch_premium_days">
-        <item quantity="one">%d dia</item>
-        <item quantity="many">%d dias</item>
-        <item quantity="other">%d dias</item>
-    </plurals>
-    <plurals name="ui_launch_premium_weeks">
-        <item quantity="one">%d semana</item>
-        <item quantity="many">%d semanas</item>
-        <item quantity="other">%d semanas</item>
-    </plurals>
-    <plurals name="ui_launch_premium_months">
-        <item quantity="one">%d mês</item>
-        <item quantity="many">%d meses</item>
-        <item quantity="other">%d meses</item>
-    </plurals>
-    <plurals name="ui_launch_premium_years">
-        <item quantity="one">%d ano</item>
-        <item quantity="many">%d anos</item>
-        <item quantity="other">%d anos</item>
-    </plurals>
     <string name="ui_launch_exit_rate_title">Como foi sua experiência?</string>
     <string name="ui_launch_exit_rate_hint">Sua avaliação nos ajuda a melhorar</string>
     <string name="ui_launch_exit_rated_title">Obrigado pela sua avaliação!</string>

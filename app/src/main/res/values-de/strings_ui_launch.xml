@@ -22,34 +22,8 @@
     <string name="ui_launch_onboarding_text_3">Schilder, Speisekarten und Etiketten – direkt auf deinem Bildschirm übersetzt.</string>
     <string name="ui_launch_premium_title">Starte wie ein Profi</string>
     <string name="ui_launch_premium_subtitle">Schalte alle Funktionen frei und übersetze ohne Grenzen.</string>
+    <string name="ui_launch_premium_price_line">3 Tage kostenlos, dann %1$s / Woche</string>
     <string name="ui_launch_premium_cta">Kostenlos testen</string>
-    <string name="ui_launch_premium_cta_subscribe">Weiter</string>
-    <string name="ui_launch_premium_plan_weekly">Wöchentlich</string>
-    <string name="ui_launch_premium_plan_monthly">Monatlich</string>
-    <string name="ui_launch_premium_tag_save">Spare %1$d%%</string>
-    <string name="ui_launch_premium_tag_off">%1$d%% Rabatt</string>
-    <string name="ui_launch_premium_unit_week">Woche</string>
-    <string name="ui_launch_premium_unit_month">Monat</string>
-    <string name="ui_launch_premium_unit_year">Jahr</string>
-    <string name="ui_launch_premium_line_trial">%1$s kostenlos, dann %2$s</string>
-    <string name="ui_launch_premium_line_intro">%1$s für %2$s, dann %3$s</string>
-    <string name="ui_launch_premium_renew_terms">Das Abo verlängert sich automatisch, bis du kündigst. Jederzeit in Google Play kündbar.</string>
-    <plurals name="ui_launch_premium_days">
-        <item quantity="one">%d Tag</item>
-        <item quantity="other">%d Tage</item>
-    </plurals>
-    <plurals name="ui_launch_premium_weeks">
-        <item quantity="one">%d Woche</item>
-        <item quantity="other">%d Wochen</item>
-    </plurals>
-    <plurals name="ui_launch_premium_months">
-        <item quantity="one">%d Monat</item>
-        <item quantity="other">%d Monate</item>
-    </plurals>
-    <plurals name="ui_launch_premium_years">
-        <item quantity="one">%d Jahr</item>
-        <item quantity="other">%d Jahre</item>
-    </plurals>
     <string name="ui_launch_exit_rate_title">Wie war deine Erfahrung?</string>
     <string name="ui_launch_exit_rate_hint">Deine Bewertung hilft uns, besser zu werden</string>
     <string name="ui_launch_exit_rated_title">Danke für deine Bewertung!</string>

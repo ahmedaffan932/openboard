@@ -43,8 +43,7 @@ object Misc {
     var weeklyPrice: String = "$1"
     var monthlyPrice: String = "$2"
     var weeklyKey: String = "weekly"
-    // Play product IDs are lowercase only, so the old "monthlyKey" could never exist in Play Console.
-    var monthlyKey: String = "monthly"
+    var monthlyKey: String = "monthlyKey"
     var yearlyKey: String = "yearlyKey"
     var adsCtrCount: Int = 0
     var interstitialClickCtrCount: Int = 0

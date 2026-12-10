@@ -32,39 +32,8 @@
     <!-- Premium -->
     <string name="ui_launch_premium_title">Start like a Pro</string>
     <string name="ui_launch_premium_subtitle">Unlock every feature and translate without limits.</string>
+    <string name="ui_launch_premium_price_line">3 days free, then %1$s / week</string>
     <string name="ui_launch_premium_cta">Start free trial</string>
-    <string name="ui_launch_premium_cta_subscribe">Continue</string>
-    <string name="ui_launch_premium_plan_weekly">Weekly</string>
-    <string name="ui_launch_premium_plan_monthly">Monthly</string>
-    <!-- Discount tags on a plan, shown in capitals: what monthly saves over paying weekly, and an
-         intro price's discount. %1$d is a whole percent. -->
-    <string name="ui_launch_premium_tag_save">Save %1$d%%</string>
-    <string name="ui_launch_premium_tag_off">%1$d%% off</string>
-    <!-- Price lines: "3 days free, then Rs 5,500.00 / week",
-         "Rs 2,750.00 / week for 4 weeks, then Rs 5,500.00 / week". -->
-    <string name="ui_launch_premium_per">%1$s / %2$s</string>
-    <string name="ui_launch_premium_unit_week">week</string>
-    <string name="ui_launch_premium_unit_month">month</string>
-    <string name="ui_launch_premium_unit_year">year</string>
-    <string name="ui_launch_premium_line_trial">%1$s free, then %2$s</string>
-    <string name="ui_launch_premium_line_intro">%1$s for %2$s, then %3$s</string>
-    <string name="ui_launch_premium_renew_terms">Subscription auto-renews until you cancel. Cancel anytime in Google Play.</string>
-    <plurals name="ui_launch_premium_days">
-        <item quantity="one">%d day</item>
-        <item quantity="other">%d days</item>
-    </plurals>
-    <plurals name="ui_launch_premium_weeks">
-        <item quantity="one">%d week</item>
-        <item quantity="other">%d weeks</item>
-    </plurals>
-    <plurals name="ui_launch_premium_months">
-        <item quantity="one">%d month</item>
-        <item quantity="other">%d months</item>
-    </plurals>
-    <plurals name="ui_launch_premium_years">
-        <item quantity="one">%d year</item>
-        <item quantity="other">%d years</item>
-    </plurals>
     <string name="ui_launch_separator" translatable="false">·</string>
 
     <!-- Exit -->
