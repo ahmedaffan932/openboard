@@ -21,6 +21,7 @@ import com.google.android.gms.ads.LoadAdError
 import org.dslul.openboard.inputmethod.latin.R
 import org.dslul.openboard.translator.pro.classes.Misc
 import org.dslul.openboard.translator.pro.classes.ads.AdIds
+import org.dslul.openboard.translator.pro.classes.ads.MetaAppEvents
 import org.dslul.openboard.translator.pro.notifications.AdClickTracker
 
 
@@ -76,6 +77,7 @@ object AdmobCollapsibleBannerAds {
             view.visibility = View.VISIBLE
 
             val collapsibleAdView = AdView(context)
+            collapsibleAdView.onPaidEventListener = MetaAppEvents.adRevenueListener
             collapsibleAdView.adUnitId = adId
             val extras = Bundle()
             if (remoteKey.contains("top")) {

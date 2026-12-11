@@ -1,9 +1,12 @@
 package org.dslul.openboard.translator.pro.classes.ads
 
 import android.app.Application
+import android.os.Bundle
 import android.util.Log
 import com.facebook.FacebookSdk
+import com.facebook.appevents.AppEventsConstants
 import com.facebook.appevents.AppEventsLogger
+import com.google.android.gms.ads.OnPaidEventListener
 import org.dslul.openboard.translator.pro.classes.Misc
 
 /**
@@ -26,7 +29,21 @@ import org.dslul.openboard.translator.pro.classes.Misc
 object MetaAppEvents {
 
     @Volatile
-    private var activated = false
+    private var logger: AppEventsLogger? = null
+
+    val adRevenueListener = OnPaidEventListener { adValue ->
+        val activeLogger = logger ?: return@OnPaidEventListener
+        val amount = adValue.valueMicros / 1_000_000.0
+        val parameters = Bundle().apply {
+            putDouble("value", amount)
+            putString(AppEventsConstants.EVENT_PARAM_CURRENCY, adValue.currencyCode)
+        }
+        try {
+            activeLogger.logEvent("ad_revenue", amount, parameters)
+        } catch (e: RuntimeException) {
+            Log.w(Misc.logKey, "Meta ad revenue event skipped", e)
+        }
+    }
 
     /**
      * Enable Meta app-event logging and log the app-activation event. Safe to call repeatedly: it
@@ -34,7 +51,7 @@ object MetaAppEvents {
      * not break app startup (mirrors [MetaAdsConsent]'s defensive handling).
      */
     fun activate(application: Application) {
-        if (activated) return
+        if (logger != null) return
         try {
             // Consent is known by the time we reach here, so switch on what the manifest left off.
             FacebookSdk.setAutoInitEnabled(true)
@@ -45,7 +62,7 @@ object MetaAppEvents {
             // Tells Meta the app launched; this is the event install-campaign attribution needs.
             AppEventsLogger.activateApp(application)
 
-            activated = true
+            logger = AppEventsLogger.newLogger(application)
             Log.d(Misc.logKey, "Meta app events activated.")
         } catch (t: Throwable) {
             Log.w(Misc.logKey, "Meta app events activation skipped: ${t.message}")

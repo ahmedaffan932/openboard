@@ -13,6 +13,7 @@ import com.google.android.gms.ads.rewardedinterstitial.RewardedInterstitialAdLoa
 import org.dslul.openboard.translator.pro.classes.Misc
 import org.dslul.openboard.translator.pro.classes.ads.AdIds
 import org.dslul.openboard.translator.pro.classes.ads.Ads
+import org.dslul.openboard.translator.pro.classes.ads.MetaAppEvents
 import org.dslul.openboard.translator.pro.interfaces.InterstitialCallBack
 import org.dslul.openboard.translator.pro.notifications.AdClickTracker
 
@@ -46,6 +47,7 @@ object AdmobRewardedInterstitial {
                 }
 
                 override fun onAdLoaded(interstitialAd: RewardedInterstitialAd) {
+                    interstitialAd.onPaidEventListener = MetaAppEvents.adRevenueListener
                     Log.d("RewardedInterstitialLog", "Ad was loaded.")
                     interAdmob = interstitialAd
                     callBack?.onLoaded()

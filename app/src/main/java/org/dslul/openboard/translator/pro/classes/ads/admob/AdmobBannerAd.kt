@@ -15,6 +15,7 @@ import com.google.android.gms.ads.AdRequest.Builder
 import org.dslul.openboard.inputmethod.latin.R
 import org.dslul.openboard.translator.pro.classes.Misc
 import org.dslul.openboard.translator.pro.classes.ads.AdIds
+import org.dslul.openboard.translator.pro.classes.ads.MetaAppEvents
 import org.dslul.openboard.translator.pro.notifications.AdClickTracker
 
 
@@ -34,6 +35,7 @@ object AdmobBannerAd {
 
         if (remoteKey.contains("am")) {
             adView = AdView(context)
+            adView?.onPaidEventListener = MetaAppEvents.adRevenueListener
             adView?.adUnitId = AdIds.bannerAdIdAdSplash
 
             val inflater = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE)

@@ -13,6 +13,7 @@ import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import org.dslul.openboard.translator.pro.classes.Misc
 import org.dslul.openboard.translator.pro.classes.ads.AdIds
 import org.dslul.openboard.translator.pro.classes.ads.Ads
+import org.dslul.openboard.translator.pro.classes.ads.MetaAppEvents
 import org.dslul.openboard.translator.pro.interfaces.InterstitialCallBack
 import org.dslul.openboard.translator.pro.notifications.AdClickTracker
 
@@ -137,6 +138,7 @@ object AdmobInterstitialAd {
                 }
 
                 override fun onAdLoaded(interstitialAd: InterstitialAd) {
+                    interstitialAd.onPaidEventListener = MetaAppEvents.adRevenueListener
                     isLoadingInterAd = false
                     loadingInterAdIdsKey = null
                     loadedInterAdIdsKey = adIdsKey

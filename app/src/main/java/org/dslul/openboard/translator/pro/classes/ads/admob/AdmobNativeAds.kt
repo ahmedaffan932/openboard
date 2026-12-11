@@ -25,6 +25,7 @@ import org.dslul.openboard.inputmethod.latin.R
 import org.dslul.openboard.translator.pro.classes.Misc
 import org.dslul.openboard.translator.pro.classes.ads.AdIds
 import org.dslul.openboard.translator.pro.classes.ads.Ads
+import org.dslul.openboard.translator.pro.classes.ads.MetaAppEvents
 import org.dslul.openboard.translator.pro.notifications.AdClickTracker
 import java.util.Locale
 
@@ -140,6 +141,7 @@ object AdmobNativeAds {
 
         val adLoader = AdLoader.Builder(context, currentAdId)
             .forNativeAd { ad: NativeAd ->
+                ad.setOnPaidEventListener(MetaAppEvents.adRevenueListener)
                 amNative = ad
                 loadedNativeAds[adIdsKey] = ad
             }

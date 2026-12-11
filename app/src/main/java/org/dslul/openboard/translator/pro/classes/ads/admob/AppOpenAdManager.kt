@@ -11,6 +11,7 @@ import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.appopen.AppOpenAd
 import org.dslul.openboard.translator.pro.classes.Misc
 import org.dslul.openboard.translator.pro.classes.ads.AdIds
+import org.dslul.openboard.translator.pro.classes.ads.MetaAppEvents
 import org.dslul.openboard.translator.pro.interfaces.InterstitialCallBack
 import java.util.Date
 import org.dslul.openboard.translator.pro.notifications.AdClickTracker
@@ -120,6 +121,7 @@ object AppOpenAdManager {
             object : AppOpenAd.AppOpenAdLoadCallback() {
 
                 override fun onAdLoaded(ad: AppOpenAd) {
+                    ad.onPaidEventListener = MetaAppEvents.adRevenueListener
                     appOpenAd = ad
                     isLoadingAd = false
                     loadingAppOpenAdIdsKey = null

@@ -16,6 +16,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -24,7 +25,12 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
-import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.launch
 import com.example.translatorguru.ads.admob.LoadAdCallBack
 import com.google.android.gms.ads.AdView
 import org.dslul.openboard.inputmethod.latin.R
@@ -66,11 +72,23 @@ class FragmentsDashboardActivity : AppCompatActivity() {
         }
 
     lateinit var binding: ActivityFragmentsDashboardBinding
-    var lastSelectedItem = R.id.home
     var collapsibleBannerView: AdView? = null
-    var fragmentChangeCount = 0
-    private var isCameraUnlockedByReward = false
-    private var isChatUnlockedByReward = false
+    private val tabs: DashboardTabs by viewModels()
+
+    class DashboardTabs(private val state: SavedStateHandle) : ViewModel() {
+        val selected = state.getStateFlow("selectedTab", R.id.home)
+
+        fun select(itemId: Int) {
+            state["selectedTab"] = itemId
+        }
+
+        fun isUnlocked(itemId: Int) = state.get<Boolean>("unlocked_$itemId") == true
+
+        fun unlockAndSelect(itemId: Int) {
+            state["unlocked_$itemId"] = true
+            select(itemId)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -79,22 +97,12 @@ class FragmentsDashboardActivity : AppCompatActivity() {
         setContentView(binding.root)
         applySystemBarInsets()
 
-        if(!Misc.isFirstTime(this)){
-            fragmentChangeCount = 8
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                tabs.selected.collect { showDashboardItem(it) }
+            }
         }
-
-        binding.bottomNavigation.menu
-
-        setCurrentFragment(HomeFragment())
-        if (savedInstanceState == null) AppAnalytics.screenView(tabScreen(R.id.home))
         preloadUnlockPremiumRewardedAd()
-
-        binding.bottomNavigation.selectedItemId = R.id.home
-//        collapsibleBannerView = AdmobCollapsibleBannerAds.loadCollapsibleBanner(
-//            this,
-//            remoteKey = Ads.dashboardBanner,
-//            view = binding.llCollapsibleBanner
-//        )
 
         binding.bottomNavigation.setOnNavigationItemSelectedListener {
             if (isLockedPremiumItem(it.itemId) && !canOpenLockedPremiumItem(it.itemId)) {
@@ -103,9 +111,10 @@ class FragmentsDashboardActivity : AppCompatActivity() {
             }
 
             Ads.runWithEverySixthClickInterstitial(this) {
-                openDashboardItem(it.itemId)
+                tabs.select(it.itemId)
             }
-            true
+            // showDashboardItem checks the tab once its screen is displayed.
+            false
         }
 
         binding.bottomNavigation.setOnItemReselectedListener {
@@ -115,7 +124,7 @@ class FragmentsDashboardActivity : AppCompatActivity() {
             }
 
             Ads.runWithEverySixthClickInterstitial(this) {
-                openDashboardItem(it.itemId)
+                tabs.select(it.itemId)
             }
         }
 
@@ -150,8 +159,7 @@ class FragmentsDashboardActivity : AppCompatActivity() {
             showUnlockPremiumDialog(itemId)
             return
         }
-        binding.bottomNavigation.menu.findItem(itemId).isChecked = true
-        openDashboardItem(itemId)
+        tabs.select(itemId)
     }
 
     private fun requestNotificationsOrPostPinned() {
@@ -206,15 +214,22 @@ class FragmentsDashboardActivity : AppCompatActivity() {
 //        ViewCompat.requestApplyInsets(view)
     }
 
-    private fun openDashboardItem(itemId: Int) {
-        when (itemId) {
-            R.id.home -> setCurrentFragment(HomeFragment())
-            R.id.camera -> setCurrentFragment(CameraFragment())
-            R.id.chat -> setCurrentFragment(ChatFragment())
-            R.id.phrasebook -> setCurrentFragment(PhrasesFragment())
+    private fun showDashboardItem(itemId: Int) {
+        val tag = tabName(itemId)
+        if (supportFragmentManager.findFragmentById(R.id.fragmentContainer)?.tag != tag) {
+            val fragment = when (itemId) {
+                R.id.home -> HomeFragment()
+                R.id.camera -> CameraFragment()
+                R.id.chat -> ChatFragment()
+                R.id.phrasebook -> PhrasesFragment()
+                else -> return
+            }
+            supportFragmentManager.beginTransaction()
+                .replace(R.id.fragmentContainer, fragment, tag)
+                .commitNow()
+            AppAnalytics.screenView(tabScreen(itemId))
         }
-        lastSelectedItem = itemId
-        AppAnalytics.screenView(tabScreen(itemId))
+        binding.bottomNavigation.menu.findItem(itemId).isChecked = true
     }
 
     /** The tab's screen event: `screen_home`, `screen_camera`, `screen_conversation` or `screen_phrasebook`. */
@@ -241,12 +256,7 @@ class FragmentsDashboardActivity : AppCompatActivity() {
     }
 
     private fun canOpenLockedPremiumItem(itemId: Int): Boolean {
-        return canOpenLockedPremiumItem() ||
-            when (itemId) {
-                R.id.camera -> isCameraUnlockedByReward
-                R.id.chat -> isChatUnlockedByReward
-                else -> true
-            }
+        return canOpenLockedPremiumItem() || tabs.isUnlocked(itemId)
     }
 
     private fun preloadUnlockPremiumRewardedAd() {
@@ -348,7 +358,7 @@ class FragmentsDashboardActivity : AppCompatActivity() {
             }
 
             Log.d(Misc.logKey, "Unlock rewarded ad timed out. Unlocking feature.")
-            unlockWithoutAd(targetItemId, feature, "ad_timeout")
+            completeUnlock(targetItemId, feature, "ad_timeout")
         }
         timeoutHandler.postDelayed(timeoutRunnable, Ads.adLoadTimeoutMs)
 
@@ -369,19 +379,12 @@ class FragmentsDashboardActivity : AppCompatActivity() {
                         activity = this@FragmentsDashboardActivity,
                         callBack = object : RewardedAdCallBack {
                             override fun onRewardEarned() {
-                                AppAnalytics.featureUnlock(feature, "rewarded")
-                                unlockPremiumFeatureByReward(targetItemId)
-                                Log.d(Misc.logKey, "Premium feature unlocked by rewarded ad.")
-
-                                runOnUiThread {
-                                    binding.bottomNavigation.menu.findItem(targetItemId).isChecked = true
-                                    openDashboardItem(targetItemId)
-                                }
+                                completeUnlock(targetItemId, feature, "rewarded")
                             }
 
                             override fun onFailed() {
                                 Log.d(Misc.logKey, "Unlock rewarded ad failed to show. Unlocking feature.")
-                                runOnUiThread { unlockWithoutAd(targetItemId, feature, "show_failed") }
+                                runOnUiThread { completeUnlock(targetItemId, feature, "show_failed") }
                             }
                         }
                     )
@@ -399,68 +402,23 @@ class FragmentsDashboardActivity : AppCompatActivity() {
                     // No ad to show (e.g. "no fill", common on a new ad account): let the
                     // user in, as on a timeout, instead of leaving the feature locked.
                     Log.d(Misc.logKey, "Unlock rewarded ad failed to load. Unlocking feature.")
-                    unlockWithoutAd(targetItemId, feature, "ad_failed")
+                    completeUnlock(targetItemId, feature, "ad_failed")
                 }
             }
         )
     }
 
-    /**
-     * Opens a locked feature although no reward was earned: the user tapped "Watch Ad" but no ad
-     * could be loaded or shown, so they are not left stuck behind the lock.
-     */
-    private fun unlockWithoutAd(targetItemId: Int, feature: String, reason: String) {
+    private fun completeUnlock(targetItemId: Int, feature: String, reason: String) {
         AppAnalytics.featureUnlock(feature, reason)
-        unlockPremiumFeatureByReward(targetItemId)
-        if (!isFinishing && !isDestroyed) {
-            binding.bottomNavigation.menu.findItem(targetItemId).isChecked = true
-            openDashboardItem(targetItemId)
-        }
-    }
-
-    private fun unlockPremiumFeatureByReward(itemId: Int) {
-        when (itemId) {
-            R.id.camera -> isCameraUnlockedByReward = true
-            R.id.chat -> isChatUnlockedByReward = true
-        }
-    }
-
-    private fun setCurrentFragment(fragment: Fragment) {
-        fragmentChangeCount++
-//        if (fragmentChangeCount > 4) {
-//            Ads.loadAndShowInterstitial(
-//                this,
-//                remoteKey = Ads.dashboardFragmentChangeInt,
-//                callBack = object : InterstitialCallBack {
-//                    override fun onDismiss() {
-//                        val fragmentManager = supportFragmentManager
-//
-//                        fragmentManager.beginTransaction().apply {
-//                            replace(R.id.fragmentContainer, fragment)
-//                            addToBackStack("")
-//                            commit()
-//                        }
-//                    }
-//                })
-//            fragmentChangeCount = 0
-//        } else {
-            val fragmentManager = supportFragmentManager
-
-            fragmentManager.beginTransaction().apply {
-                replace(R.id.fragmentContainer, fragment)
-                addToBackStack("")
-                commit()
-            }
-//        }
+        tabs.unlockAndSelect(targetItemId)
     }
 
     @SuppressLint("MissingSuperCall")
     override fun onBackPressed() {
-        if (lastSelectedItem == R.id.home) {
+        if (tabs.selected.value == R.id.home) {
             startActivity(Intent(this, ExitActivity::class.java))
         } else {
             binding.bottomNavigation.selectedItemId = R.id.home
-//            setCurrentFragment(HomeFragment())
         }
     }
 

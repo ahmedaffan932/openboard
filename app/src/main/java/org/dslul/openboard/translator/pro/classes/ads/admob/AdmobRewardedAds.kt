@@ -11,6 +11,7 @@ import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 import org.dslul.openboard.translator.pro.classes.Misc
+import org.dslul.openboard.translator.pro.classes.ads.MetaAppEvents
 import org.dslul.openboard.translator.pro.interfaces.RewardedAdCallBack
 import org.dslul.openboard.translator.pro.notifications.AdClickTracker
 
@@ -108,6 +109,7 @@ object AdmobRewardedAds {
                 }
 
                 override fun onAdLoaded(ad: RewardedAd) {
+                    ad.onPaidEventListener = MetaAppEvents.adRevenueListener
                     isLoadingRewardedAd = false
                     rewardedAd = ad
                     Log.d(Misc.logKey, "Rewarded Ad loaded successfully with index: $index")

@@ -1,18 +1,13 @@
 package org.dslul.openboard.translator.pro.fragments
 
 import android.Manifest
-import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.graphics.Bitmap
 import android.os.Bundle
-import android.os.Handler
-import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
+import android.util.Log
 import android.view.OrientationEventListener
 import android.view.Surface
 import android.view.View
-import android.view.ViewGroup
 import android.view.animation.Animation
 import android.view.animation.LinearInterpolator
 import android.view.animation.RotateAnimation
@@ -21,10 +16,19 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageCapture
+import androidx.camera.core.ImageCaptureException
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
+import androidx.camera.lifecycle.awaitInstance
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.dslul.openboard.inputmethod.latin.R
 import org.dslul.openboard.inputmethod.latin.databinding.FragmentCameraBinding
 import org.dslul.openboard.objects.CameraMisc
@@ -36,16 +40,14 @@ import org.dslul.openboard.translator.pro.LanguageSelectorActivity
 import org.dslul.openboard.translator.pro.OCRActivity
 import org.dslul.openboard.translator.pro.SettingsActivity
 import org.dslul.openboard.translator.pro.classes.Misc
-import org.dslul.openboard.translator.pro.classes.ads.AdIds
-import org.dslul.openboard.translator.pro.classes.ads.Ads
-import org.dslul.openboard.translator.pro.interfaces.InterstitialCallBack
 import java.io.File
 import java.util.Locale
 
-class CameraFragment : Fragment() {
-    private var cameraProvider: ProcessCameraProvider? = null
-    private lateinit var imageCapture: ImageCapture
-    lateinit var binding: FragmentCameraBinding
+class CameraFragment : Fragment(R.layout.fragment_camera) {
+    private var imageCapture: ImageCapture? = null
+    private var cameraStart: Job? = null
+    private var viewBinding: FragmentCameraBinding? = null
+    private val binding get() = requireNotNull(viewBinding)
 
     private val pickImageLauncher =
         registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
@@ -59,23 +61,10 @@ class CameraFragment : Fragment() {
             }
         }
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
-        binding = FragmentCameraBinding.inflate(layoutInflater, container, false)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        viewBinding = FragmentCameraBinding.bind(view)
         Misc.isItemClicked = true
-
-//        Ads.loadAndShowInterstitial(
-//            requireActivity(),
-//            Ads.cameraTranslationInt,
-//            AdIds.interstitialAdIdAdMobCameraTranslate,
-//            object : InterstitialCallBack {
-//                override fun onDismiss() {
-//                    getCameraPermission()
-//                }
-//            }
-//        )
 
         // Round the preview's corners with the viewfinder's (android:clipToOutline needs API 31).
         binding.flViewfinder.clipToOutline = true
@@ -87,14 +76,21 @@ class CameraFragment : Fragment() {
         binding.btnFlashOCR.setOnClickListener {
             requireContext().setFlash(!requireContext().getFlash())
             showFlashIcon()
-            startCamera()
+            imageCapture?.flashMode = flashMode()
         }
 
         binding.btnGallery.setOnClickListener {
             openImagePickerForOCR()
         }
 
-        setSelectedLng()
+        showFlashIcon()
+        binding.btnCapture.setOnClickListener {
+            if (!hasCameraPermission()) {
+                requestCameraPermission()
+            } else {
+                imageCapture?.let { takePhoto(it) } ?: startCamera()
+            }
+        }
 
         binding.ivSwitchLanguages.setOnClickListener {
             if (Misc.getLanguageFrom(requireActivity()) != Misc.defaultLanguage) {
@@ -110,7 +106,8 @@ class CameraFragment : Fragment() {
                 Misc.zoomOutView(binding.llLanguageTo, requireActivity(), 150)
                 Misc.zoomOutView(binding.llLanguageFrom, requireActivity(), 150)
 
-                Handler().postDelayed({
+                viewLifecycleOwner.lifecycleScope.launch {
+                    delay(150)
                     val temp = Misc.getLanguageFrom(requireActivity())
                     Misc.setLanguageFrom(requireActivity(), Misc.getLanguageTo(requireActivity()))
                     Misc.setLanguageTo(requireActivity(), temp)
@@ -120,7 +117,7 @@ class CameraFragment : Fragment() {
                     Misc.zoomInView(binding.llLanguageTo, requireActivity(), 150)
                     Misc.zoomInView(binding.llLanguageFrom, requireActivity(), 150)
 
-                }, 150)
+                }
             } else {
                 Toast.makeText(
                     requireContext(),
@@ -140,105 +137,82 @@ class CameraFragment : Fragment() {
             startActivity(Intent(requireContext(), LanguageSelectorActivity::class.java))
         }
 
-        getCameraPermission()
-        return binding.root
+        if (!hasCameraPermission()) requestCameraPermission()
     }
 
+    private fun hasCameraPermission() =
+        requireContext().checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
 
-    @SuppressLint("UseCompatLoadingForDrawables")
+    private fun requestCameraPermission() {
+        startActivity(Intent(requireContext(), CameraPermissionActivity::class.java))
+    }
+
+    private fun flashMode() =
+        if (requireContext().getFlash()) ImageCapture.FLASH_MODE_ON else ImageCapture.FLASH_MODE_OFF
+
     private fun startCamera() {
-        if (cameraProvider != null) {
-            cameraProvider?.unbindAll()
+        if (imageCapture != null || cameraStart?.isActive == true) return
+        val owner = viewLifecycleOwner
+        val context = requireContext()
+        val binding = binding
+        binding.btnCapture.isEnabled = false
+        cameraStart = owner.lifecycleScope.launch {
+            try {
+                val provider = ProcessCameraProvider.awaitInstance(context)
+                val preview = Preview.Builder().build()
+                preview.setSurfaceProvider(binding.cameraView.surfaceProvider)
+                val capture = ImageCapture.Builder().setFlashMode(flashMode()).build()
+                val selector = if (context.getCameraFace()) {
+                    CameraSelector.DEFAULT_BACK_CAMERA
+                } else {
+                    CameraSelector.DEFAULT_FRONT_CAMERA
+                }
+                provider.bindToLifecycle(owner, selector, preview, capture)
+                imageCapture = capture
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(Misc.logKey, "Could not open the camera", e)
+                Toast.makeText(context, R.string.sorry_some_erroe_occurred_please_try_againg, Toast.LENGTH_SHORT).show()
+            } finally {
+                binding.btnCapture.isEnabled = true
+            }
         }
-        val cameraFacing = if (requireContext().getCameraFace()) {
-            CameraSelector.DEFAULT_BACK_CAMERA
-        } else {
-            CameraSelector.DEFAULT_FRONT_CAMERA
-        }
+    }
 
-        showFlashIcon()
-
-        try {
-            imageCapture = ImageCapture.Builder().build()
-            val cameraProviderFuture = ProcessCameraProvider.getInstance(requireContext())
-
-            cameraProvider = cameraProviderFuture.get()
-
-            val cameraRunnable = Runnable {
-                val preview = Preview.Builder()
-                    .build()
-                    .also {
-                        it.setSurfaceProvider(binding.cameraView.surfaceProvider)
+    private fun takePhoto(capture: ImageCapture) {
+        val binding = binding
+        val context = requireContext()
+        val owner = viewLifecycleOwner
+        val file = File(context.externalMediaDirs.firstOrNull(), ".CameraApp - ${System.currentTimeMillis()}.jpg")
+        binding.btnCapture.isEnabled = false
+        binding.ocrFragmentPB.visibility = View.VISIBLE
+        capture.takePicture(
+            ImageCapture.OutputFileOptions.Builder(file).build(),
+            ContextCompat.getMainExecutor(context),
+            object : ImageCapture.OnImageSavedCallback {
+                override fun onImageSaved(outputFileResults: ImageCapture.OutputFileResults) {
+                    if (owner.lifecycle.currentState == Lifecycle.State.DESTROYED) return
+                    binding.ocrFragmentPB.visibility = View.GONE
+                    binding.btnCapture.isEnabled = true
+                    if (owner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                        CameraMisc.fileUri = file.toUri()
+                        startActivity(Intent(context, OCRActivity::class.java).apply {
+                            putExtra(CameraMisc.uri, file.path)
+                            putExtra(CameraMisc.typeGallery, false)
+                        })
                     }
-
-                imageCapture.flashMode = if (requireContext().getFlash()) {
-                    1
-                } else {
-                    0
                 }
 
-                cameraProvider?.bindToLifecycle(
-                    this,
-                    cameraFacing,
-                    preview,
-                    imageCapture
-                )
-
-            }
-            cameraProviderFuture.addListener(
-                cameraRunnable,
-                ContextCompat.getMainExecutor(requireContext())
-            )
-            cameraProvider?.unbindAll()
-
-            binding.btnCapture.setOnClickListener {
-                if (requireContext().checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
-                    startActivity(Intent(requireContext(), CameraPermissionActivity::class.java))
-                } else {
-                    binding.ocrFragmentPB.visibility = View.VISIBLE
-                    val file = File(
-                        requireContext().externalMediaDirs.firstOrNull(),
-                        ".CameraApp - ${System.currentTimeMillis()}.jpg"
-                    )
-                    val outPut = ImageCapture.OutputFileOptions.Builder(file).build()
-                    imageCapture.takePicture(
-                        outPut,
-                        ContextCompat.getMainExecutor(requireContext()),
-                        object : ImageCapture.OnImageCapturedCallback(),
-                            ImageCapture.OnImageSavedCallback {
-                            override fun onCaptureStarted() = Unit
-
-                            override fun onCaptureProcessProgressed(progress: Int) = Unit
-
-                            override fun onPostviewBitmapAvailable(bitmap: Bitmap) = Unit
-
-                            override fun onImageSaved(outputFileResults: ImageCapture.OutputFileResults) {
-                                val imagePath = file.path
-                                CameraMisc.fileUri = file.toUri()
-
-                                binding.ocrFragmentPB.visibility =
-                                    View.GONE
-//                            if (Misc.checkInternetConnection(requireContext())) {
-                                val intent =
-                                    Intent(requireContext(), OCRActivity::class.java)
-                                intent.putExtra(CameraMisc.uri, imagePath)
-                                intent.putExtra(CameraMisc.typeGallery, false)
-                                startActivity(intent)
-//                            } else {
-//                                Toast.makeText(
-//                                    requireContext(),
-//                                    resources.getString(R.string.please_check_your_internet_connection_and_try_again),
-//                                    Toast.LENGTH_SHORT
-//                                ).show()
-//                            }
-                            }
-                        }
-                    )
+                override fun onError(exception: ImageCaptureException) {
+                    if (owner.lifecycle.currentState == Lifecycle.State.DESTROYED) return
+                    binding.ocrFragmentPB.visibility = View.GONE
+                    binding.btnCapture.isEnabled = true
+                    Log.e(Misc.logKey, "Could not capture the image", exception)
+                    Toast.makeText(context, R.string.sorry_some_erroe_occurred_please_try_againg, Toast.LENGTH_SHORT).show()
                 }
             }
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
+        )
     }
 
     /** Zap while the flash is on, crossed-out zap while it is off. */
@@ -273,17 +247,23 @@ class CameraFragment : Fragment() {
         )
     }
 
-
     override fun onResume() {
         super.onResume()
         setSelectedLng()
-        startCamera()
+        if (hasCameraPermission()) startCamera()
         orientationListener.enable()
     }
 
     override fun onPause() {
         orientationListener.disable()
         super.onPause()
+    }
+
+    override fun onDestroyView() {
+        viewBinding = null
+        imageCapture = null
+        cameraStart = null
+        super.onDestroyView()
     }
 
     /**
@@ -295,8 +275,8 @@ class CameraFragment : Fragment() {
     private val orientationListener by lazy {
         object : OrientationEventListener(requireContext()) {
             override fun onOrientationChanged(orientation: Int) {
-                if (orientation == ORIENTATION_UNKNOWN || !::imageCapture.isInitialized) return
-                imageCapture.targetRotation = when (orientation) {
+                if (orientation == ORIENTATION_UNKNOWN) return
+                imageCapture?.targetRotation = when (orientation) {
                     in 45 until 135 -> Surface.ROTATION_270
                     in 135 until 225 -> Surface.ROTATION_180
                     in 225 until 315 -> Surface.ROTATION_90
@@ -311,13 +291,4 @@ class CameraFragment : Fragment() {
             PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
         )
     }
-
-    private fun getCameraPermission() {
-        if (requireContext().checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
-            startActivity(Intent(requireContext(), CameraPermissionActivity::class.java))
-        } else {
-            startCamera()
-        }
-    }
-
 }
